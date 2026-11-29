@@ -2,7 +2,7 @@
 """Browser UI latency in WebOS-Chromium builds from Chromium's own histograms, read over CDP (Browser.getHistograms).
 Keys go in as the remote's own events (evkeys on /dev/input/event10, "LGE Network Input", which the compositor reads; event1 it does not), so the LG input -> compositor -> Wayland path is
 exercised, but Chromium's metrics start at its event timestamp and do not include that path.
-usage: uilat.py -b cr151own,cr151 <rounds> <scenario>...      scenarios: omnibox omnitypo tabs keyscroll keyfocus
+usage: uilat.py -b cr151own,cr151 <rounds> <scenario>...      scenarios: omnibox omnitypo tabs keyscroll keypause keyfocus
          a build tag may carry a variant: cr151own+nosmooth, cr151own+nogpu (extra flag in browser.flags, VARIANTS)
        uilat.py trace <tag> <scenario> <out.json>   (one run under Chromium tracing, categories TRACE_CATEGORIES)
        uilat.py focus <tag> <url> <key>...   (spatial navigation check: the focused element after every key)
@@ -30,7 +30,7 @@ CDP = f"{TV}:9226"
 # never reach a page. Checked 2026-11-22 with a keydown listener.
 EVKEYS = ("/media/developer/temp/evkeys "
           "$([ -e /sys/class/input/event10 ] && echo /dev/input/event10 || echo /dev/input/event8)")
-APPS = {"cr151own": "com.viiees.cr151", "cr151p": "com.viiees.cr151p",   # cr151p: own build + patch 0103
+APPS = {"cr151own": "com.viiees.cr151", "cr151p": "com.viiees.cr151p",   # cr151p: a test variant, now Chromium TV + patch 0113
         "chromiumtv": "com.viiees.chromiumtv",   # the finished browser (cr151/package.sh default)
         "cr151": "org.nativechromium.browser"}
 PREFIXES = ("EventLatency.KeyPressed", "Omnibox.HistoryFuzzy","Omnibox.Views.PopupFirstPaint", "Omnibox.CharTypedToRepaintLatency", "Browser.Tabs.TotalSwitchDuration3",
@@ -55,6 +55,9 @@ SCENARIOS = {   # evkeys arguments; each press is spaced GAP_MS so one paint end
     "tabs": [f"{CTRL}+{T}", "w2500"] + [f"{CTRL}+{TAB}", "w400"] * 20,
     # 20 Down presses in the page (keyboard scroll), the content key path
     "keyscroll": ["w300"] + [str(DOWN)] * 20,
+    # Down with a 1.5 s pause after each press, as a person reading: lets work that waits for 1 s without input
+    # (autoconsent's detection retries) run between the keys, where the next key can land on it
+    "keypause": ["w300"] + [str(DOWN), "w1500"] * 10,
 }
 # omnibox trimmed for a TV (cr151/UI_LATENCY.md): run.sh's --disable-features list repeated (the last switch wins)
 # plus ours, 5 popup rows, providers off by the DisableProviders mask, suggest after a pause
@@ -73,6 +76,10 @@ VARIANTS = {"nosmooth": "--disable-smooth-scrolling",
             # since uBOL ships as a CRX it survives --load-extension: only --disable-extensions-except drops it
             "onlytvt": f"--load-extension={CTV}/data/ext/tvtools --disable-extensions-except={CTV}/data/ext/tvtools",
             "zeroext": "--disable-extensions",
+            # a throwaway profile per app: the owner's profile can show an infobar that changes the viewport, and
+            # with it which element spatial navigation picks (0111)
+            "freshchromiumtv": "--user-data-dir=/tmp/com.viiees.chromiumtv/fresh",
+            "freshcr151p": "--user-data-dir=/tmp/com.viiees.cr151p/fresh",
             # trim with HistoryFuzzyProvider (1 << 16) left on: typo correction over history hosts
             "trimfuzzy": TRIM.replace("DisableProviders/201287168", "DisableProviders/201221632")}
 assert VARIANTS["trimfuzzy"] != TRIM

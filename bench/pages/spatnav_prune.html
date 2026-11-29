@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Spatial navigation check page for cr151 patch 0113, which skips the subtree of a box that lies outside the
+     viewport. Every "far parent" link is drawn near the top of the page, but its DOM parent is a block more than
+     4000 px further down: the link gets up there by a negative margin, a float with a negative margin, absolute or
+     relative positioning, a transform, or a negative margin inside a contain: layout box (offsets set by the script
+     below, from the parent's real position). The last one is the known gap of 0113: it may differ, and that is the
+     answer to whether the gap shows in practice.
+     Down from the top link must visit them in the same order with and without 0113. The tail links below make the
+     page long. Every focusable element has an id. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>spatnav prune check</title>
+<style>
+  body { font: 24px sans-serif; margin: 20px; }
+  a { display: block; padding: 10px; background: #eef; width: 420px; }
+  .spacer { height: 4000px; }
+  .far { height: 60px; border-top: 1px solid transparent; }   /* the border stops margin collapsing */
+  .far a { margin-left: 480px; }
+  .far.flt a { float: left; }
+  .far.abs a { position: absolute; }
+  .far.rel a { position: relative; }
+  .far.lc .box { contain: layout; height: 40px; }   /* known gap of 0113: the box does not pass this overflow up */
+  .stk { height: 300px; }
+  .stk a { position: sticky; top: 0; margin-left: 960px; }
+  .tail a { margin: 16px 0; }
+</style>
+</head>
+<body>
+<h1>spatnav prune check</h1>
+<a id="top" href="#top">top</a>
+<a id="c1" href="#c1">control 1</a>
+<a id="c2" href="#c2">control 2</a>
+<div class="stk"><a id="sticky" href="#sticky">sticky</a></div>
+<div class="spacer"></div>
+<div class="far neg"><a id="neg" href="#neg">far parent: negative margin</a></div>
+<div class="far flt"><a id="flt" href="#flt">far parent: float</a></div>
+<div class="far abs"><a id="abs" href="#abs">far parent: absolute</a></div>
+<div class="far rel"><a id="rel" href="#rel">far parent: relative</a></div>
+<div class="far tfm"><a id="tfm" href="#tfm">far parent: transform</a></div>
+<div class="far lc"><div class="box"><a id="lc" href="#lc">far parent: inside contain: layout</a></div></div>
+<div class="tail">
+  <a id="t1" href="#t1">tail 1</a><a id="t2" href="#t2">tail 2</a><a id="t3" href="#t3">tail 3</a>
+  <a id="t4" href="#t4">tail 4</a><a id="t5" href="#t5">tail 5</a><a id="t6" href="#t6">tail 6</a>
+  <a id="t7" href="#t7">tail 7</a><a id="t8" href="#t8">tail 8</a><a id="t9" href="#t9">tail 9</a>
+</div>
+<script>
+  // Put the far links one under another from y = 120, in a column right of the control links.
+  const ids = ["neg", "flt", "abs", "rel", "tfm", "lc"];
+  ids.forEach((id, i) => {
+    const a = document.getElementById(id);
+    const shift = 120 + i * 70 - (a.parentElement.getBoundingClientRect().top + scrollY);   // lc: parent = .box
+    if (id === "neg" || id === "flt" || id === "lc") a.style.marginTop = shift + "px";
+    if (id === "abs") a.style.top = (120 + i * 70) + "px";
+    if (id === "rel") a.style.top = shift + "px";
+    if (id === "tfm") a.style.transform = `translateY(${shift}px)`;
+  });
+</script>
+</body>
+</html>

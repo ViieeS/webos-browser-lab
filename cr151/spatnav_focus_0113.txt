@@ -1,0 +1,242 @@
+### chromiumtv+freshchromiumtv prune http://127.0.0.1:8099/pages/spatnav_prune.html (attempt 2)
+chromiumtv+freshchromiumtv start:  | BODY | spatnav prune check
+top
+contro |  | 0 | 
+chromiumtv+freshchromiumtv 1 key 108: top | A | top | #top | 0 | 
+chromiumtv+freshchromiumtv 2 key 108: c1 | A | control 1 | #c1 | 0 | 
+chromiumtv+freshchromiumtv 3 key 108: c2 | A | control 2 | #c2 | 0 | 
+chromiumtv+freshchromiumtv 4 key 108: rel | A | far parent: relative | #rel | 0 | 
+chromiumtv+freshchromiumtv 5 key 108: tfm | A | far parent: transform | #tfm | 0 | 
+chromiumtv+freshchromiumtv 6 key 108: lc | A | far parent: inside contain: la | #lc | 0 | 
+chromiumtv+freshchromiumtv 7 key 108: lc | A | far parent: inside contain: la | #lc | 40 | 
+chromiumtv+freshchromiumtv 8 key 108: lc | A | far parent: inside contain: la | #lc | 80 | 
+chromiumtv+freshchromiumtv 9 key 108: lc | A | far parent: inside contain: la | #lc | 120 | 
+chromiumtv+freshchromiumtv 10 key 108: lc | A | far parent: inside contain: la | #lc | 160 | 
+chromiumtv+freshchromiumtv 11 key 108: lc | A | far parent: inside contain: la | #lc | 200 | 
+chromiumtv+freshchromiumtv 12 key 108: lc | A | far parent: inside contain: la | #lc | 240 | 
+chromiumtv+freshchromiumtv 13 key 108: lc | A | far parent: inside contain: la | #lc | 280 | 
+chromiumtv+freshchromiumtv 14 key 108: lc | A | far parent: inside contain: la | #lc | 320 | 
+chromiumtv+freshchromiumtv 15 key 103: tfm | A | far parent: transform | #tfm | 320 | 
+chromiumtv+freshchromiumtv 16 key 103: rel | A | far parent: relative | #rel | 320 | 
+chromiumtv+freshchromiumtv 17 key 103: rel | A | far parent: relative | #rel | 280 | 
+chromiumtv+freshchromiumtv 18 key 103: abs | A | far parent: absolute | #abs | 260 | 
+### cr151p+freshcr151p prune http://127.0.0.1:8099/pages/spatnav_prune.html (attempt 1)
+cr151p+freshcr151p start:  | BODY | spatnav prune check
+top
+contro |  | 0 | 
+cr151p+freshcr151p 1 key 108: top | A | top | #top | 0 | 
+cr151p+freshcr151p 2 key 108: c1 | A | control 1 | #c1 | 0 | 
+cr151p+freshcr151p 3 key 108: c2 | A | control 2 | #c2 | 0 | 
+cr151p+freshcr151p 4 key 108: rel | A | far parent: relative | #rel | 0 | 
+cr151p+freshcr151p 5 key 108: tfm | A | far parent: transform | #tfm | 0 | 
+cr151p+freshcr151p 6 key 108: lc | A | far parent: inside contain: la | #lc | 0 | 
+cr151p+freshcr151p 7 key 108: lc | A | far parent: inside contain: la | #lc | 40 | 
+cr151p+freshcr151p 8 key 108: lc | A | far parent: inside contain: la | #lc | 80 | 
+cr151p+freshcr151p 9 key 108: lc | A | far parent: inside contain: la | #lc | 120 | 
+cr151p+freshcr151p 10 key 108: lc | A | far parent: inside contain: la | #lc | 160 | 
+cr151p+freshcr151p 11 key 108: lc | A | far parent: inside contain: la | #lc | 200 | 
+cr151p+freshcr151p 12 key 108: lc | A | far parent: inside contain: la | #lc | 240 | 
+cr151p+freshcr151p 13 key 108: lc | A | far parent: inside contain: la | #lc | 280 | 
+cr151p+freshcr151p 14 key 108: lc | A | far parent: inside contain: la | #lc | 320 | 
+cr151p+freshcr151p 15 key 103: tfm | A | far parent: transform | #tfm | 320 | 
+cr151p+freshcr151p 16 key 103: rel | A | far parent: relative | #rel | 320 | 
+cr151p+freshcr151p 17 key 103: rel | A | far parent: relative | #rel | 280 | 
+cr151p+freshcr151p 18 key 103: abs | A | far parent: absolute | #abs | 260 | 
+### cr151p+freshcr151p spatnav http://127.0.0.1:8099/pages/spatnav.html (attempt 1)
+cr151p+freshcr151p start:  | BODY | spatnav check
+
+  g1g2g3 wide
+  |  | 0 | 0
+cr151p+freshcr151p 1 key 108: g3 | A | g3 wide | #g3 | 0 | 0
+cr151p+freshcr151p 2 key 108: g6 | A | g6 | #g6 | 0 | 0
+cr151p+freshcr151p 3 key 108: g11 | A | g11 | #g11 | 0 | 0
+cr151p+freshcr151p 4 key 106: g12 | A | g12 wide | #g12 | 0 | 0
+cr151p+freshcr151p 5 key 106: g12 | A | g12 wide | #g12 | 0 | 0
+cr151p+freshcr151p 6 key 108: f3 | SELECT | onetwo |  | 0 | 0
+cr151p+freshcr151p 7 key 108: f3 | SELECT | onetwo |  | 40 | 0
+cr151p+freshcr151p 8 key 108: f3 | SELECT | onetwo |  | 80 | 0
+cr151p+freshcr151p 9 key 108: f3 | SELECT | onetwo |  | 120 | 0
+cr151p+freshcr151p 10 key 108: f3 | SELECT | onetwo |  | 160 | 0
+cr151p+freshcr151p 11 key 108: f3 | SELECT | onetwo |  | 200 | 0
+cr151p+freshcr151p 12 key 108: f3 | SELECT | onetwo |  | 240 | 0
+cr151p+freshcr151p 13 key 108: f3 | SELECT | onetwo |  | 280 | 0
+cr151p+freshcr151p 14 key 108: f3 | SELECT | onetwo |  | 320 | 0
+cr151p+freshcr151p 15 key 108: f3 | SELECT | onetwo |  | 360 | 0
+cr151p+freshcr151p 16 key 108: f3 | SELECT | onetwo |  | 400 | 0
+cr151p+freshcr151p 17 key 105: f2 | BUTTON | button |  | 400 | 0
+cr151p+freshcr151p 18 key 103: f2 | BUTTON | button |  | 360 | 0
+cr151p+freshcr151p 19 key 103: f2 | BUTTON | button |  | 320 | 0
+cr151p+freshcr151p 20 key 103: f2 | BUTTON | button |  | 280 | 0
+### chromiumtv+freshchromiumtv spatnav http://127.0.0.1:8099/pages/spatnav.html (attempt 1)
+chromiumtv+freshchromiumtv start:  | BODY | spatnav check
+
+  g1g2g3 wide
+  |  | 0 | 0
+chromiumtv+freshchromiumtv 1 key 108: g3 | A | g3 wide | #g3 | 0 | 0
+chromiumtv+freshchromiumtv 2 key 108: g6 | A | g6 | #g6 | 0 | 0
+chromiumtv+freshchromiumtv 3 key 108: g11 | A | g11 | #g11 | 0 | 0
+chromiumtv+freshchromiumtv 4 key 106: g12 | A | g12 wide | #g12 | 0 | 0
+chromiumtv+freshchromiumtv 5 key 106: g12 | A | g12 wide | #g12 | 0 | 0
+chromiumtv+freshchromiumtv 6 key 108: f3 | SELECT | onetwo |  | 21 | 0
+chromiumtv+freshchromiumtv 7 key 108: f3 | SELECT | onetwo |  | 61 | 0
+chromiumtv+freshchromiumtv 8 key 108: f3 | SELECT | onetwo |  | 101 | 0
+chromiumtv+freshchromiumtv 9 key 108: f3 | SELECT | onetwo |  | 141 | 0
+chromiumtv+freshchromiumtv 10 key 108: f3 | SELECT | onetwo |  | 181 | 0
+chromiumtv+freshchromiumtv 11 key 108: f3 | SELECT | onetwo |  | 221 | 0
+chromiumtv+freshchromiumtv 12 key 108: f3 | SELECT | onetwo |  | 261 | 0
+chromiumtv+freshchromiumtv 13 key 108: f3 | SELECT | onetwo |  | 301 | 0
+chromiumtv+freshchromiumtv 14 key 108: f3 | SELECT | onetwo |  | 341 | 0
+chromiumtv+freshchromiumtv 15 key 108: f3 | SELECT | onetwo |  | 381 | 0
+chromiumtv+freshchromiumtv 16 key 108: f3 | SELECT | onetwo |  | 421 | 0
+chromiumtv+freshchromiumtv 17 key 105: f2 | BUTTON | button |  | 421 | 0
+chromiumtv+freshchromiumtv 18 key 103: f2 | BUTTON | button |  | 381 | 0
+chromiumtv+freshchromiumtv 19 key 103: f2 | BUTTON | button |  | 341 | 0
+chromiumtv+freshchromiumtv 20 key 103: f2 | BUTTON | button |  | 301 | 0
+### chromiumtv+freshchromiumtv wiki http://127.0.0.1:8099/pages/wiki/en.wikipedia.org/wiki/Television.html (attempt 1)
+chromiumtv+freshchromiumtv start:  | BODY | Jump to content
+
+	
+		
+			
+				 |  | 0 | 
+chromiumtv+freshchromiumtv 1 key 108:  | A |  | https://en.wikipedia.org/wiki/Main_Page | 0 | 
+chromiumtv+freshchromiumtv 2 key 108:  | BUTTON | hide |  | 0 | 
+chromiumtv+freshchromiumtv 3 key 108:  | A | (Top) | Television.html# | 0 | 
+chromiumtv+freshchromiumtv 4 key 108:  | A | 1
+				Etymology | Television.html#Etymology | 0 | 
+chromiumtv+freshchromiumtv 5 key 108:  | A | 2
+				History | Television.html#History | 0 | 
+chromiumtv+freshchromiumtv 6 key 108:  | A | 3
+				Broadcast systems | Television.html#Broadcast_systems | 0 | 
+chromiumtv+freshchromiumtv 7 key 108:  | A | 4
+				Sets | Television.html#Sets | 0 | 
+chromiumtv+freshchromiumtv 8 key 108:  | A | 5
+				Content | Television.html#Content | 0 | 
+chromiumtv+freshchromiumtv 9 key 108:  | A | 6
+				Social aspects | Television.html#Social_aspects | 0 | 
+chromiumtv+freshchromiumtv 10 key 108:  | A | 7
+				Negative impacts | Television.html#Negative_impacts | 0 | 
+chromiumtv+freshchromiumtv 11 key 108:  | A | 8
+				See also | Television.html#See_also | 0 | 
+chromiumtv+freshchromiumtv 12 key 106: mwGw | A | radio broadcasting | https://en.wikipedia.org/wiki/Radio_broadcasting | 0 | 
+chromiumtv+freshchromiumtv 13 key 106: mwDw | A |  | https://en.wikipedia.org/wiki/File:Cptvdisplay.jpg | 0 | 
+chromiumtv+freshchromiumtv 14 key 106:  | BUTTON | hide |  | 0 | 
+chromiumtv+freshchromiumtv 15 key 108: mwE_k | A |  | https://en.wikipedia.org/wiki/Wikipedia:Protection_policy#semi | 0 | 
+chromiumtv+freshchromiumtv 16 key 108:  | A | Television (disambiguation) | https://en.wikipedia.org/wiki/Television_(disambiguation) | 0 | 
+chromiumtv+freshchromiumtv 17 key 108: mwDw | A |  | https://en.wikipedia.org/wiki/File:Cptvdisplay.jpg | 0 | 
+chromiumtv+freshchromiumtv 18 key 108: mwEg | A | Flat-screen | https://en.wikipedia.org/wiki/Flat-panel_display | 0 | 
+chromiumtv+freshchromiumtv 19 key 108: mwEg | A | Flat-screen | https://en.wikipedia.org/wiki/Flat-panel_display | 40 | 
+chromiumtv+freshchromiumtv 20 key 108: mwEg | A | Flat-screen | https://en.wikipedia.org/wiki/Flat-panel_display | 80 | 
+chromiumtv+freshchromiumtv 21 key 108: mwHg | A | World War II | https://en.wikipedia.org/wiki/World_War_II | 80 | 
+chromiumtv+freshchromiumtv 22 key 108: mwHg | A | World War II | https://en.wikipedia.org/wiki/World_War_II | 120 | 
+chromiumtv+freshchromiumtv 23 key 108: mwHg | A | World War II | https://en.wikipedia.org/wiki/World_War_II | 160 | 
+chromiumtv+freshchromiumtv 24 key 108: mwHw | A | public opinion | https://en.wikipedia.org/wiki/Public_opinion | 160 | 
+chromiumtv+freshchromiumtv 25 key 108: mwHw | A | public opinion | https://en.wikipedia.org/wiki/Public_opinion | 200 | 
+chromiumtv+freshchromiumtv 26 key 108: mwHw | A | public opinion | https://en.wikipedia.org/wiki/Public_opinion | 240 | 
+chromiumtv+freshchromiumtv 27 key 108: mwJw | A | LaserDiscs | https://en.wikipedia.org/wiki/LaserDisc | 252 | 
+chromiumtv+freshchromiumtv 28 key 108: mwJw | A | LaserDiscs | https://en.wikipedia.org/wiki/LaserDisc | 292 | 
+chromiumtv+freshchromiumtv 29 key 108: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 292 | 
+chromiumtv+freshchromiumtv 30 key 108: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 332 | 
+chromiumtv+freshchromiumtv 31 key 108: mwLg | A | the cloud | https://en.wikipedia.org/wiki/Cloud_computing | 332 | 
+chromiumtv+freshchromiumtv 32 key 108: mwLg | A | the cloud | https://en.wikipedia.org/wiki/Cloud_computing | 372 | 
+chromiumtv+freshchromiumtv 33 key 108: mwMA | A | digital television | https://en.wikipedia.org/wiki/Digital_television | 372 | 
+chromiumtv+freshchromiumtv 34 key 108: mwMQ | A | standard-definition television | https://en.wikipedia.org/wiki/Standard-definition_television | 382 | 
+chromiumtv+freshchromiumtv 35 key 108: mwMQ | A | standard-definition television | https://en.wikipedia.org/wiki/Standard-definition_television | 422 | 
+chromiumtv+freshchromiumtv 36 key 108: mwNQ | A | high-definition television | https://en.wikipedia.org/wiki/High-definition_television | 422 | 
+chromiumtv+freshchromiumtv 37 key 108: mwNg | A | resolution | https://en.wikipedia.org/wiki/Image_resolution | 434 | 
+chromiumtv+freshchromiumtv 38 key 108: mwNg | A | resolution | https://en.wikipedia.org/wiki/Image_resolution | 474 | 
+chromiumtv+freshchromiumtv 39 key 108: mwOw | A | Internet television | https://en.wikipedia.org/wiki/Internet_television | 486 | 
+chromiumtv+freshchromiumtv 40 key 108: mwOw | A | Internet television | https://en.wikipedia.org/wiki/Internet_television | 526 | 
+chromiumtv+freshchromiumtv 41 key 108: mwPw | A | Hulu | https://en.wikipedia.org/wiki/Hulu | 526 | 
+chromiumtv+freshchromiumtv 42 key 108: mwPw | A | Hulu | https://en.wikipedia.org/wiki/Hulu | 566 | 
+chromiumtv+freshchromiumtv 43 key 108: mwRQ | A | cathode-ray tube | https://en.wikipedia.org/wiki/Cathode-ray_tube | 580 | 
+chromiumtv+freshchromiumtv 44 key 108: mwRQ | A | cathode-ray tube | https://en.wikipedia.org/wiki/Cathode-ray_tube | 620 | 
+chromiumtv+freshchromiumtv 45 key 108: mwSg | A | plasma displays | https://en.wikipedia.org/wiki/Plasma_display | 620 | 
+chromiumtv+freshchromiumtv 46 key 103: mwRQ | A | cathode-ray tube | https://en.wikipedia.org/wiki/Cathode-ray_tube | 620 | 
+chromiumtv+freshchromiumtv 47 key 103: mwPA | A | streaming video | https://en.wikipedia.org/wiki/Streaming_video | 620 | 
+chromiumtv+freshchromiumtv 48 key 103: mwOw | A | Internet television | https://en.wikipedia.org/wiki/Internet_television | 620 | 
+chromiumtv+freshchromiumtv 49 key 103: mwNw | A | 1080p | https://en.wikipedia.org/wiki/1080p | 620 | 
+chromiumtv+freshchromiumtv 50 key 103: mwMg | A | 576i | https://en.wikipedia.org/wiki/576i | 620 | 
+chromiumtv+freshchromiumtv 51 key 103: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 620 | 
+chromiumtv+freshchromiumtv 52 key 106: mwKQ | A | Video CDs | https://en.wikipedia.org/wiki/Video_CD | 620 | 
+chromiumtv+freshchromiumtv 53 key 106: mwKg | A | DVDs | https://en.wikipedia.org/wiki/DVD | 620 | 
+chromiumtv+freshchromiumtv 54 key 105: mwKQ | A | Video CDs | https://en.wikipedia.org/wiki/Video_CD | 620 | 
+chromiumtv+freshchromiumtv 55 key 105: mwKA | A | hard disk drives | https://en.wikipedia.org/wiki/Hard_disk_drives | 620 | 
+chromiumtv+freshchromiumtv 56 key 108: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 620 | 
+chromiumtv+freshchromiumtv 57 key 108: mwLw | A | Netflix | https://en.wikipedia.org/wiki/Netflix | 620 | 
+chromiumtv+freshchromiumtv 58 key 108: mwMw | A | interlaced | https://en.wikipedia.org/wiki/Interlaced_video | 620 | 
+chromiumtv+freshchromiumtv 59 key 108: mwNg | A | resolution | https://en.wikipedia.org/wiki/Image_resolution | 620 | 
+### cr151p+freshcr151p wiki http://127.0.0.1:8099/pages/wiki/en.wikipedia.org/wiki/Television.html (attempt 1)
+cr151p+freshcr151p start:  | BODY | Jump to content
+
+	
+		
+			
+				 |  | 0 | 
+cr151p+freshcr151p 1 key 108:  | A |  | https://en.wikipedia.org/wiki/Main_Page | 0 | 
+cr151p+freshcr151p 2 key 108:  | BUTTON | hide |  | 0 | 
+cr151p+freshcr151p 3 key 108:  | A | (Top) | Television.html# | 0 | 
+cr151p+freshcr151p 4 key 108:  | A | 1
+				Etymology | Television.html#Etymology | 0 | 
+cr151p+freshcr151p 5 key 108:  | A | 2
+				History | Television.html#History | 0 | 
+cr151p+freshcr151p 6 key 108:  | A | 3
+				Broadcast systems | Television.html#Broadcast_systems | 0 | 
+cr151p+freshcr151p 7 key 108:  | A | 4
+				Sets | Television.html#Sets | 0 | 
+cr151p+freshcr151p 8 key 108:  | A | 5
+				Content | Television.html#Content | 0 | 
+cr151p+freshcr151p 9 key 108:  | A | 6
+				Social aspects | Television.html#Social_aspects | 0 | 
+cr151p+freshcr151p 10 key 108:  | A | 7
+				Negative impacts | Television.html#Negative_impacts | 0 | 
+cr151p+freshcr151p 11 key 108:  | A | 8
+				See also | Television.html#See_also | 0 | 
+cr151p+freshcr151p 12 key 106: mwGw | A | radio broadcasting | https://en.wikipedia.org/wiki/Radio_broadcasting | 0 | 
+cr151p+freshcr151p 13 key 106: mwDw | A |  | https://en.wikipedia.org/wiki/File:Cptvdisplay.jpg | 0 | 
+cr151p+freshcr151p 14 key 106:  | BUTTON | hide |  | 0 | 
+cr151p+freshcr151p 15 key 108: mwE_k | A |  | https://en.wikipedia.org/wiki/Wikipedia:Protection_policy#semi | 0 | 
+cr151p+freshcr151p 16 key 108:  | A | Television (disambiguation) | https://en.wikipedia.org/wiki/Television_(disambiguation) | 0 | 
+cr151p+freshcr151p 17 key 108: mwDw | A |  | https://en.wikipedia.org/wiki/File:Cptvdisplay.jpg | 0 | 
+cr151p+freshcr151p 18 key 108: mwEg | A | Flat-screen | https://en.wikipedia.org/wiki/Flat-panel_display | 0 | 
+cr151p+freshcr151p 19 key 108: mwEg | A | Flat-screen | https://en.wikipedia.org/wiki/Flat-panel_display | 40 | 
+cr151p+freshcr151p 20 key 108: mwEg | A | Flat-screen | https://en.wikipedia.org/wiki/Flat-panel_display | 80 | 
+cr151p+freshcr151p 21 key 108: mwHg | A | World War II | https://en.wikipedia.org/wiki/World_War_II | 80 | 
+cr151p+freshcr151p 22 key 108: mwHg | A | World War II | https://en.wikipedia.org/wiki/World_War_II | 120 | 
+cr151p+freshcr151p 23 key 108: mwHg | A | World War II | https://en.wikipedia.org/wiki/World_War_II | 160 | 
+cr151p+freshcr151p 24 key 108: mwHw | A | public opinion | https://en.wikipedia.org/wiki/Public_opinion | 160 | 
+cr151p+freshcr151p 25 key 108: mwHw | A | public opinion | https://en.wikipedia.org/wiki/Public_opinion | 200 | 
+cr151p+freshcr151p 26 key 108: mwHw | A | public opinion | https://en.wikipedia.org/wiki/Public_opinion | 240 | 
+cr151p+freshcr151p 27 key 108: mwJw | A | LaserDiscs | https://en.wikipedia.org/wiki/LaserDisc | 252 | 
+cr151p+freshcr151p 28 key 108: mwJw | A | LaserDiscs | https://en.wikipedia.org/wiki/LaserDisc | 292 | 
+cr151p+freshcr151p 29 key 108: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 292 | 
+cr151p+freshcr151p 30 key 108: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 332 | 
+cr151p+freshcr151p 31 key 108: mwLg | A | the cloud | https://en.wikipedia.org/wiki/Cloud_computing | 332 | 
+cr151p+freshcr151p 32 key 108: mwLg | A | the cloud | https://en.wikipedia.org/wiki/Cloud_computing | 372 | 
+cr151p+freshcr151p 33 key 108: mwMA | A | digital television | https://en.wikipedia.org/wiki/Digital_television | 372 | 
+cr151p+freshcr151p 34 key 108: mwMQ | A | standard-definition television | https://en.wikipedia.org/wiki/Standard-definition_television | 382 | 
+cr151p+freshcr151p 35 key 108: mwMQ | A | standard-definition television | https://en.wikipedia.org/wiki/Standard-definition_television | 422 | 
+cr151p+freshcr151p 36 key 108: mwNQ | A | high-definition television | https://en.wikipedia.org/wiki/High-definition_television | 422 | 
+cr151p+freshcr151p 37 key 108: mwNg | A | resolution | https://en.wikipedia.org/wiki/Image_resolution | 434 | 
+cr151p+freshcr151p 38 key 108: mwNg | A | resolution | https://en.wikipedia.org/wiki/Image_resolution | 474 | 
+cr151p+freshcr151p 39 key 108: mwOw | A | Internet television | https://en.wikipedia.org/wiki/Internet_television | 486 | 
+cr151p+freshcr151p 40 key 108: mwOw | A | Internet television | https://en.wikipedia.org/wiki/Internet_television | 526 | 
+cr151p+freshcr151p 41 key 108: mwPw | A | Hulu | https://en.wikipedia.org/wiki/Hulu | 526 | 
+cr151p+freshcr151p 42 key 108: mwPw | A | Hulu | https://en.wikipedia.org/wiki/Hulu | 566 | 
+cr151p+freshcr151p 43 key 108: mwRQ | A | cathode-ray tube | https://en.wikipedia.org/wiki/Cathode-ray_tube | 580 | 
+cr151p+freshcr151p 44 key 108: mwRQ | A | cathode-ray tube | https://en.wikipedia.org/wiki/Cathode-ray_tube | 620 | 
+cr151p+freshcr151p 45 key 108: mwSg | A | plasma displays | https://en.wikipedia.org/wiki/Plasma_display | 620 | 
+cr151p+freshcr151p 46 key 103: mwRQ | A | cathode-ray tube | https://en.wikipedia.org/wiki/Cathode-ray_tube | 620 | 
+cr151p+freshcr151p 47 key 103: mwPA | A | streaming video | https://en.wikipedia.org/wiki/Streaming_video | 620 | 
+cr151p+freshcr151p 48 key 103: mwOw | A | Internet television | https://en.wikipedia.org/wiki/Internet_television | 620 | 
+cr151p+freshcr151p 49 key 103: mwNw | A | 1080p | https://en.wikipedia.org/wiki/1080p | 620 | 
+cr151p+freshcr151p 50 key 103: mwMg | A | 576i | https://en.wikipedia.org/wiki/576i | 620 | 
+cr151p+freshcr151p 51 key 103: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 620 | 
+cr151p+freshcr151p 52 key 106: mwKQ | A | Video CDs | https://en.wikipedia.org/wiki/Video_CD | 620 | 
+cr151p+freshcr151p 53 key 106: mwKg | A | DVDs | https://en.wikipedia.org/wiki/DVD | 620 | 
+cr151p+freshcr151p 54 key 105: mwKQ | A | Video CDs | https://en.wikipedia.org/wiki/Video_CD | 620 | 
+cr151p+freshcr151p 55 key 105: mwKA | A | hard disk drives | https://en.wikipedia.org/wiki/Hard_disk_drives | 620 | 
+cr151p+freshcr151p 56 key 108: mwLQ | A | digital video recorders | https://en.wikipedia.org/wiki/Digital_video_recorder | 620 | 
+cr151p+freshcr151p 57 key 108: mwLw | A | Netflix | https://en.wikipedia.org/wiki/Netflix | 620 | 
+cr151p+freshcr151p 58 key 108: mwMw | A | interlaced | https://en.wikipedia.org/wiki/Interlaced_video | 620 | 
+cr151p+freshcr151p 59 key 108: mwNg | A | resolution | https://en.wikipedia.org/wiki/Image_resolution | 620 | 

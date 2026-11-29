@@ -1,0 +1,108 @@
+16798 samples (999 Hz x 4 CPUs x 8 s = 31968 max)
+idle (swapper): 8 %
+== by process (non-idle)
+   22.3%  chrome:browser
+   17.1%  chrome:renderer
+   10.8%  surface-manager[1994]
+    4.1%  mali-cmar-backe[1994]
+    2.4%  ls-hubd[1627]
+    2.4%  kworker[1399]
+    2.1%  com.webos.app.v[7667]
+    1.5%  fb-flip[1771]
+    1.4%  pq_thread[2353]
+    1.3%  cobalt[7439]
+    1.3%  gal_renderd[1816]
+    1.2%  memchute[1704]
+== by thread
+   10.8%  surface-manager[1994] / surface-manager
+   10.1%  chrome:renderer / chrome
+    6.4%  chrome:renderer / Compositor
+    6.1%  chrome:browser / VizCompositorTh
+    6.1%  chrome:browser / Chrome_InProcGp
+    4.6%  chrome:browser / chrome
+    4.1%  mali-cmar-backe[1994] / mali-cmar-backe
+    3.1%  chrome:browser / mali-cmar-backe
+    2.4%  ls-hubd[1627] / ls-hubd
+    2.4%  kworker[1399] / kworker/u9:0
+    2.1%  com.webos.app.v[7667] / com.webos.app.v
+    1.5%  fb-flip[1771] / fb-flip
+    1.4%  pq_thread[2353] / pq_thread
+    1.3%  cobalt[7439] / cobalt
+    1.3%  gal_renderd[1816] / gal_renderd
+    1.2%  memchute[1704] / memchute
+    1.1%  kworker[1403] / kworker/u9:1
+    1.0%  NetworkNotifier[7439] / NetworkNotifier
+    1.0%  chrome:browser / Chrome_IOThread
+    1.0%  kworker[12937] / kworker/u9:3
+== surface-manager[1994] / surface-manager: 1807 samples
+   33.1%  [kernel.kallsyms]
+   17.5%  libmali.so.0.1
+   12.1%  libglib-2.0.so.0.5800.0
+    9.9%  libQt5Core.so.5.12.3
+    6.9%  libQt5Quick.so.5.12.3
+    5.3%  libQt5Compositor.so.5.6.3
+    3.4%  libQt5Qml.so.5.12.3
+    3.4%  libc-2.28.so
+    1.8%  libQt5Gui.so.5.12.3
+    1.5%  libgcc_s.so.1
+    1.5%  libpthread-2.28.so
+    1.4%  libwayland-server.so.0.1.0
+    0.6%  libqstarfishegl.so
+    0.5%  libWebOSCoreCompositor.so.0.0.1
+    0.2%  libm-2.28.so
+    0.2%  libffi.so.6.0.4
+    0.2%  ld-2.28.so
+    0.2%  perf-1994.map
+    0.1%  libstdc++.so.6.0.25
+    0.1%  libxkbcommon.so.0.0.0
+== chrome:renderer / chrome: 1698 samples
+   12.1%  blink::LayoutBox::MapToVisualRectInAncestorSpaceInternal
+    7.7%  blink::FlatTreeTraversal::TraverseParent
+    4.7%  blink::
+    2.7%  blink::DisplayLockUtilities::LockedInclusiveAncestorPreventingLayout
+    2.6%  [kernel.kallsyms]
+    2.4%  blink::InlineCursor::MoveTo
+    2.2%  blink::Element::SupportsFocus
+    2.2%  blink::SpatialNavigationController::FindNextCandidateInContainer
+    1.8%  blink::Element::IsKeyboardFocusableSlow
+    1.6%  blink::scheduler::MainThreadSchedulerImpl::OnTaskCompleted
+    1.5%  blink::LayoutInline::AddOutlineRectsInternal
+    1.5%  libc-2.28.so
+    1.0%  blink::TransformState::Move
+    0.9%  blink::ScrollableArea::ScaleFromDIP
+    0.9%  blink::LayoutObject::MapToVisualRectInAncestorSpace
+    0.8%  blink::PaintLayer::HitTestChildren
+    0.8%  blink::PaintLayer::HitTestLayer
+    0.8%  blink::LineRelativeRect::EnclosingRect
+    0.8%  blink::ElementRuleCollector::CollectMatchingRules
+    0.7%  blink::LayoutView::OverflowClipRect
+== chrome:renderer / Compositor: 1079 samples
+    8.0%  [kernel.kallsyms]
+    4.4%  libc-2.28.so
+    3.1%  cc::draw_property_utils::CalculateDrawProperties
+    2.9%  void* partition_alloc::PartitionRoot::AllocInline<
+    2.6%  void partition_alloc::PartitionRoot::FreeInline<
+    1.8%  libpthread-2.28.so
+    1.7%  void partition_alloc::PartitionRoot::FreeInUnknownRoot<
+    1.7%  cc::PictureLayerImpl::UpdateTiles
+    1.4%  non-virtual thunk to base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork
+    1.2%  SkRegion::op
+    1.1%  allocator_shim::
+    1.0%  base::sequence_manager::internal::TaskQueueImpl::PostDelayedTaskImpl
+    1.0%  
+    1.0%  unsigned int base::IntrusiveHeap<base::sequence_manager::Task, base::sequence_manager::internal::TaskQueueImpl::DelayedIncomingQueue::Compar
+    0.9%  base::Histogram::Add
+    0.8%  non-virtual thunk to base::sequence_manager::internal::SequenceManagerImpl::SelectNextTask
+    0.7%  base::MessagePumpEpoll::WaitForEpollEvents
+    0.7%  cc::FrameSorter::AddNewFrame
+    0.7%  cc::TransformTree::UpdateTransforms
+    0.7%  mojo::internal::MultiplexRouter::Accept
+== CPU jiffies per thread over the recording (threads_cr151.sh)
+     240 chrome chrome
+     102 chrome Chrome_InProcGp
+      99 chrome VizCompositorTh
+      89 chrome Compositor
+      53 chrome mali-cmar-backe
+      13 chrome Chrome_IOThread
+      10 chrome wayland-fd
+       6 chrome ThreadPoolForeg

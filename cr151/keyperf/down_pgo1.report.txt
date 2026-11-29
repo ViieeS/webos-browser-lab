@@ -1,0 +1,87 @@
+18223 samples (999 Hz x 4 CPUs x 8 s = 31968 max)
+idle (swapper): 5 %
+== by process (non-idle)
+   23.9%  chrome:browser
+   21.8%  chrome:renderer
+   10.5%  surface-manager[1994]
+    4.1%  mali-cmar-backe[1994]
+    2.0%  kworker[1403]
+    1.7%  com.webos.app.v[7667]
+    1.7%  fb-flip[1771]
+    1.7%  ls-hubd[1627]
+    1.4%  gal_renderd[1816]
+    1.3%  cobalt[7439]
+    1.3%  kworker[1399]
+    1.3%  memchute[1704]
+== by thread
+   14.4%  chrome:renderer / chrome
+   10.5%  surface-manager[1994] / surface-manager
+    6.6%  chrome:browser / VizCompositorTh
+    6.4%  chrome:renderer / Compositor
+    6.3%  chrome:browser / Chrome_InProcGp
+    5.2%  chrome:browser / chrome
+    4.1%  mali-cmar-backe[1994] / mali-cmar-backe
+    2.9%  chrome:browser / mali-cmar-backe
+    2.0%  kworker[1403] / kworker/u9:1
+    1.7%  com.webos.app.v[7667] / com.webos.app.v
+    1.7%  fb-flip[1771] / fb-flip
+    1.7%  ls-hubd[1627] / ls-hubd
+    1.4%  gal_renderd[1816] / gal_renderd
+    1.3%  cobalt[7439] / cobalt
+    1.3%  kworker[1399] / kworker/u9:0
+    1.3%  memchute[1704] / memchute
+    1.3%  pq_thread[2353] / pq_thread
+    1.1%  chrome:browser / Chrome_IOThread
+    1.0%  NetworkNotifier[7439] / NetworkNotifier
+    1.0%  sh[9903] / sh
+== chrome:renderer / chrome: 2623 samples
+    7.7%  blink::LayoutBox::MapToVisualRectInAncestorSpaceInternal
+    7.6%  blink::SelectorChecker::MatchSelector
+    5.5%  void blink::SelectorQuery::Execute<blink::AllElementsSelectorQueryTrait>
+    5.3%  blink::FlatTreeTraversal::TraverseParent
+    4.4%  [kernel.kallsyms]
+    4.2%  bool blink::SelectorQuery::ExecuteSearch<blink::AllElementsSelectorQueryTrait, false>
+    4.2%  blink::
+    2.6%  blink::Element::SupportsFocus
+    2.1%  libc-2.28.so
+    1.8%  blink::DisplayLockUtilities::LockedInclusiveAncestorPreventingLayout
+    1.8%  blink::SpatialNavigationController::FindNextCandidateInContainer
+    1.4%  perf-10143.map
+    1.4%  blink::Element::IsKeyboardFocusableSlow
+    1.3%  blink::InlineCursor::MoveTo
+    1.3%  blink::scheduler::MainThreadSchedulerImpl::OnTaskCompleted
+    0.8%  blink::LayoutInline::AddOutlineRectsInternal
+    0.7%  blink::Element::SynchronizeAttributeHinted
+    0.6%  bool blink::SelectorQuery::ExecuteSearch<blink::AllElementsSelectorQueryTrait, true>
+    0.6%  libglib-2.0.so.0.5800.0
+    0.6%  blink::LayoutView::OverflowClipRect
+== surface-manager[1994] / surface-manager: 1918 samples
+   30.0%  [kernel.kallsyms]
+   18.8%  libmali.so.0.1
+   12.6%  libglib-2.0.so.0.5800.0
+   10.2%  libQt5Core.so.5.12.3
+    6.6%  libQt5Quick.so.5.12.3
+    6.3%  libQt5Compositor.so.5.6.3
+    3.8%  libc-2.28.so
+    3.2%  libQt5Qml.so.5.12.3
+    2.2%  libQt5Gui.so.5.12.3
+    1.5%  libpthread-2.28.so
+    1.4%  libgcc_s.so.1
+    0.8%  libwayland-server.so.0.1.0
+    0.6%  libWebOSCoreCompositor.so.0.0.1
+    0.4%  libffi.so.6.0.4
+    0.3%  libwayland-egl.so
+    0.3%  perf-1994.map
+    0.2%  ld-2.28.so
+    0.2%  libqstarfishegl.so
+    0.2%  libm-2.28.so
+    0.2%  libstarfishcompositorplugin.so
+== CPU jiffies per thread over the recording (threads_cr151.sh)
+     412 chrome chrome
+     106 chrome Chrome_InProcGp
+     105 chrome VizCompositorTh
+      94 chrome Compositor
+      55 chrome mali-cmar-backe
+      39 chrome ThreadPoolForeg
+      18 chrome Chrome_IOThread
+      11 chrome wayland-fd

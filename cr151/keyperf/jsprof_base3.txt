@@ -1,0 +1,59 @@
+chromiumtv keyscroll: 11296 ms profiled
+== by script (self ms)
+   10767.4  (native)
+     421.0  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js
+      77.3  https://en.wikipedia.org/w/load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298
+      14.6  http://127.0.0.1:8099/pages/wiki/en.wikipedia.org/w/load.php%3Flang=en&modules=startup&only=scripts&raw=1&skin=vector-2022
+       6.2  https://en.wikipedia.org/w/load.php?lang=en&modules=ext.popups.main&skin=vector-2022&version=9f4he
+       3.6  https://en.wikipedia.org/w/load.php?lang=en&modules=skins.vector.js&skin=vector-2022&version=jokfc
+       2.1  https://en.wikipedia.org/w/load.php?lang=en&modules=mediawiki.page.ready&skin=vector-2022&version=1gufg
+       1.5  https://en.wikipedia.org/w/load.php?lang=en&modules=mmv.common&skin=vector-2022&version=zmiy9
+       0.6  chrome-extension://bbdfhfkcgpkhdkbgpnelelegbhpimcek/js/scripting/css-generic.js
+       0.6  https://en.wikipedia.org/w/load.php?lang=en&modules=mmv.bootstrap&skin=vector-2022&version=1bswl
+       0.5  https://en.wikipedia.org/w/load.php?lang=en&modules=mmv%7Cmmv.codex&skin=vector-2022&version=r74g3
+== by function (self ms)
+    6162.0  (idle)  (native):0
+    2302.1  (program)  (native):0
+    1781.0  querySelectorAll  (native):0
+     158.9  get innerText  (native):0
+     139.2  evaluate  (native):0
+     110.1  (garbage collector)  (native):0
+      95.3  _decodeRuleStep  content.bundle.js:3873
+      90.1  querySingleReplySelector  content.bundle.js:3767
+      45.9  acceptNode  content.bundle.js:2376
+      41.1  setUninstallURL  (native):0
+      29.5  evaluateRuleStep  content.bundle.js:2695
+      29.2  present  content.bundle.js:1865
+      26.5  matchHeuristicPatterns  content.bundle.js:1960
+      24.2  nextNode  (native):0
+      19.8  get detectCmp  content.bundle.js:3923
+      18.5  insertBefore  (native):0
+      11.3  runDetectCmp  content.bundle.js:4156
+      10.9  camelCase  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:316
+      10.1  _runRulesSequentially  content.bundle.js:2786
+       9.1  now  (native):0
+       8.9  compile  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:300
+       8.8  findCmp  content.bundle.js:4132
+       8.6  getComputedStyle  (native):0
+       7.4  handlers  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:332
+       6.4  detectCmp  content.bundle.js:2655
+== callers of querySelectorAll (ms)
+    1776.7  querySingleReplySelector  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js:3767
+       2.8  getVrmNotice  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js:3559
+       1.6  getButtonLikeElements  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js:2419
+== callers of get innerText (ms)
+      90.8  (anonymous)  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js:3560
+      63.5  detectHeuristics  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js:4205
+       4.7  getElementText  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js:2317
+== callers of evaluate (ms)
+     139.2  querySingleReplySelector  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js:3767
+== querySelectorAll per 0.5 s (keys end at 8.2 s, includes the telnet round trip)
+    1.0 s    208.1 ms
+    1.5 s    384.7 ms
+    2.0 s      3.1 ms
+   10.0 s    193.6 ms
+   10.5 s    352.3 ms
+   11.0 s     10.7 ms
+   11.5 s    269.8 ms
+   12.0 s    393.3 ms
+   12.5 s      1.2 ms

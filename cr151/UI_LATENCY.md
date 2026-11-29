@@ -191,6 +191,72 @@ is cheap and the cost is elsewhere in the handler. Finding it needs a sampling p
 Verdict: not worth shipping for speed. The patch is kept in `cr151/patches-shelved/`, outside the build. The next `incontainer.sh patch` run took it out of
 the `/work` tree (`patch.sh` resets every path of the previous series).
 
+## Sampling profile of Down in a page (2026-11-28, PGO build)
+
+`bench/scrollperf.py recordkeys` (system-wide perf at 999 Hz while 20 Down keys go to the local Wikipedia
+"Television" page, symbolized against the unstripped chrome, md5 of the installed copy checked), and
+`bench/jsprof.py` (V8's sampling profiler over DevTools, per script and caller). Raw and reports: `keyperf/`.
+
+**Renderer main thread, all extensions off** (`down_zeroext`): about 85 ms of CPU per key. It is the spatial
+navigation walk, spread thin: no function above 12 %.
+
+| Share | Function | Part of the walk |
+|---|---|---|
+| 12 % | `LayoutBox::MapToVisualRectInAncestorSpaceInternal` | the rectangle of every candidate |
+| 8 % | `FlatTreeTraversal::TraverseParent` | ancestor walks, see below |
+| 3 % | `DisplayLockUtilities::LockedInclusiveAncestorPreventingLayout` | our 0103 calls it for every element |
+| 2 % each | `Element::SupportsFocus`, `SpatialNavigationController::FindNextCandidateInContainer`, `Element::IsKeyboardFocusableSlow`, `InlineCursor::MoveTo` | focusability, the loop itself, inline rects |
+
+- 0103 finds the display lock of every element by walking all its ancestors, so part of the ancestor cost is ours.
+  The walk goes in document order, so a stack of the locks it has entered would give the same answer in O(1) per
+  element. Not built yet. Expected gain: a few ms per key at most (judgment from the shares above).
+- **autoconsent is not the cause.** With all extensions on, the renderer also runs `querySelectorAll` (17 % of its
+  samples). jsprof names autoconsent's `querySingleReplySelector`: its CMP detection retries, about 600 ms per burst
+  on this page. They run when keys stop (our idle wait), plus one burst at the first keys after load. Key latency,
+  interleaved, 3 rounds (`uilat_autoconsent_keys.txt`): 20 keys in a row 112 ms with and without it; with a 1.5 s
+  pause after each key (new `keypause` scenario) 110 against 102 ms, ranges touching. Without keys nothing runs
+  (`jsprof_idle.txt`).
+- Verdict: no single hot spot. A clear gain needs a walk that does not visit every element of the page on every key,
+  for example one limited to the viewport's neighbourhood, or candidates cached between keys. That is a larger Blink
+  patch.
+
+## Patch 0113: skip offscreen subtrees in the walk (2026-11-29)
+
+`patches/0113-spatnav-skip-offscreen-subtrees.patch`, on top of 0103, built as dev app `com.viiees.cr151p` (Chromium
+TV 1.1.6 with the PGO profile + 0113) and measured against the installed `com.viiees.chromiumtv`, both in fresh
+throwaway profiles.
+
+**What it does.**
+
+- An offscreen candidate never wins (`ConsiderForBestCandidate`), so the walk skips the children of a box whose
+  border box and scrollable overflow, inflated by one viewport, lie outside the visual viewport. Only boxes with no
+  paint layer below them qualify: positioning, transforms, sticky and scrollers all create a layer, and the layer
+  tree follows the layout tree, so the descendants of such a box stay inside its overflow. Scrollable overflow of a
+  box that does not scroll is not clamped at its start edges (`ScrollableOverflowCalculator` clamps scroll containers
+  only), so children pulled up by negative margins stay covered too. Known gap, covered only by the margin: a child
+  with `contain: layout` but no paint containment and no layer does not pass its descendants' overflow up.
+- Each candidate's rect is mapped to the root frame once. `IsOffscreen()` mapped it a second time.
+- 0103's display-lock lookup uses the walk's ancestor path instead of walking all ancestors per element.
+
+**Same focus** (`bench/spatnav_focus_ab.py`, raw: `spatnav_focus_0113.txt`, `spatnav_focus_0113_repeat.txt`):
+
+| Page | Keys | Same focused element and scroll position |
+|---|---|---|
+| `bench/pages/spatnav_prune.html` (links drawn 4000 px away from their DOM parent: negative margin, float, absolute, relative, transform, sticky, inside `contain: layout`) | 18 | 18 of 18 |
+| `bench/pages/spatnav.html` | 20 | 20 of 20 (the first run had the same elements, scroll offset 21 px apart in the old build; the repeat matched exactly) |
+| local Wikipedia "Television" | 59 | 59 of 59 |
+
+**Latency** (`uilat.py -b chromiumtv+freshchromiumtv,cr151p+freshcr151p 4 keyscroll keypause`, raw:
+`uilat_0113.txt`), EventLatency.KeyPressed.TotalLatency:
+
+| Scenario | Without 0113 | With 0113 | Spatial navigation off (reference, 2026-11-17) |
+|---|---|---|---|
+| keyscroll (20 Down keys in a row) | 109 ms (runs 100-118, p50 94-109) | **79 ms** (runs 77-81, p50 70) | 36 ms |
+| keypause (Down with 1.5 s pauses) | 113 ms (runs 106-120, p50 94-109) | **76 ms** (runs 69-81, p50 61-70) | |
+
+- Down in a page: −28 to −33 %, the round ranges do not overlap. Arrows still move between the same links.
+- Startup does not change (`Startup.*` in the same raw file, ranges overlap).
+
 ## UI font (2026-11-18)
 
 Not a latency item, but the owner saw it in the omnibox. Every family resolved to LG Display-Regular with full hinting.

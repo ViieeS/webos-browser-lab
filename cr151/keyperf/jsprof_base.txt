@@ -1,0 +1,38 @@
+chromiumtv keyscroll: 10990 ms profiled
+== by script (self ms)
+   10780.2  (native)
+     106.7  chrome-extension://lpgppgeiknnakihomedicdnnhocngomh/content.bundle.js
+      69.7  https://en.wikipedia.org/w/load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298
+      22.8  http://127.0.0.1:8099/pages/wiki/en.wikipedia.org/w/load.php%3Flang=en&modules=startup&only=scripts&raw=1&skin=vector-2022
+       6.8  https://en.wikipedia.org/w/load.php?lang=en&modules=ext.popups.main&skin=vector-2022&version=9f4he
+       1.4  https://en.wikipedia.org/w/load.php?lang=en&modules=mediawiki.page.ready&skin=vector-2022&version=1gufg
+       0.6  https://en.wikipedia.org/w/load.php?lang=en&modules=mmv%7Cmmv.codex&skin=vector-2022&version=r74g3
+       0.6  https://en.wikipedia.org/w/load.php?lang=en&modules=oojs&skin=vector-2022&version=4eda6
+       0.6  chrome-extension://ikkplgnegbekkbamfelhaeahnaddgnma/page.js
+       0.5  https://en.wikipedia.org/w/load.php?lang=en&modules=skins.vector.js&skin=vector-2022&version=jokfc
+== by function (self ms)
+    7704.5  (idle)  (native):0
+    2218.2  (program)  (native):0
+     626.5  querySelectorAll  (native):0
+     128.2  (garbage collector)  (native):0
+      46.8  evaluate  (native):0
+      36.2  querySingleReplySelector  content.bundle.js:3767
+      27.2  get innerText  (native):0
+      23.0  _decodeRuleStep  content.bundle.js:3873
+      21.4  insertBefore  (native):0
+      20.2  evaluateRuleStep  content.bundle.js:2695
+      13.9  (anonymous)  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:270
+       9.3  trigger  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:378
+       8.4  doPropagation  load.php%3Flang=en&modules=startup&only=scripts&raw=1&skin=vector-2022:5
+       8.4  find  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:277
+       7.9  require  load.php%3Flang=en&modules=startup&only=scripts&raw=1&skin=vector-2022:8
+       6.8  (anonymous)  load.php?lang=en&modules=ext.popups.main&skin=vector-2022&version=9f4he:1
+       6.6  camelCase  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:316
+       6.5  _runRulesSequentially  content.bundle.js:2786
+       5.0  superMatcher  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:299
+       4.0  get detectCmp  content.bundle.js:3923
+       3.9  dispatch  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:331
+       3.8  (anonymous)  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:287
+       3.4  (anonymous)  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:335
+       2.9  handlers  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:332
+       2.8  detectCmp  content.bundle.js:2655

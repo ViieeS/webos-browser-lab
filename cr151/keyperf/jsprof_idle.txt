@@ -1,0 +1,12 @@
+chromiumtv idle: 8350 ms profiled
+== by script (self ms)
+    8348.2  (native)
+       1.1  https://en.wikipedia.org/w/load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298
+       0.6  https://en.wikipedia.org/w/load.php?lang=en&modules=ext.popups.main&skin=vector-2022&version=9f4he
+== by function (self ms)
+    8260.1  (idle)  (native):0
+      87.6  (program)  (native):0
+       0.6  (anonymous)  load.php?lang=en&modules=ext.popups.main&skin=vector-2022&version=9f4he:1
+       0.6  (garbage collector)  (native):0
+       0.6  (anonymous)  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:285
+       0.5  (anonymous)  load.php?lang=en&modules=ext.centralNotice.choiceData%2Cdisplay%7Cext.cite.ux-enhancements%7Cext.testKitchen%2CwikimediaEvents%7Cext.uls.interface%7Cjquery%7Cmediawiki.base%7Cmediawiki.page.watch.ajax%7Cskins.vector.icons.js&skin=vector-2022&version=hs298:335

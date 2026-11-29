@@ -8,8 +8,10 @@ record: launches the app on the page (uilat.start, fresh process), waits, then i
 report: names the chrome samples with llvm-symbolizer on the unstripped chrome in the cr151work volume (the
   installed chrome must be its stripped copy: same md5 as /work/dist/browser/chrome). Prints samples per process
   and thread, then the top functions of the busiest threads.
+recordkeys: the same with 20 Down presses (uilat keyscroll) instead of the wheel, on the local Wikipedia page by
+  default, so the renderer's spatial navigation walk is what gets sampled. Needs lighttpd for the local page.
 Needs TV_HOST, tcprelay <TV LAN ip> 9226 -> 9225, evkeys, keepawake.sh, perf in /media/developer/temp.
-usage: scrollperf.py record <out.txt.gz> [variant] [url]     scrollperf.py report <out.txt.gz> [threads]
+usage: scrollperf.py record|recordkeys <out.txt.gz> [variant] [url]     scrollperf.py report <out.txt.gz> [threads]
 """
 import collections
 import json
@@ -29,21 +31,26 @@ PERF = "/media/developer/temp/perf"
 THREADS = "sh /media/developer/temp/threads_cr151.sh"
 URL = "https://en.wikipedia.org/wiki/Television"
 NOTCHES, GAP_MS, SECONDS = 60, 80, 7   # 60 notches 80 ms apart = 4.8 s of scrolling inside a 7 s recording
+KEYS, KEY_SECONDS = [str(uilat.DOWN)] * 20, 8   # uilat.GAP_MS apart: 6 s of keys inside an 8 s recording
 CHROME = "/work/c151/src/out/tv/chrome"
 
 
-def record(out, variant, url):
+def record(out, variant, url, keys=False):
     uilat.start(f"chromiumtv+{variant}" if variant else "chromiumtv", url).ws.sock.close()
     time.sleep(5)
+    seconds = KEY_SECONDS if keys else SECONDS
+    send = (f"{uilat.EVKEYS} {uilat.GAP_MS} {' '.join(KEYS)}" if keys
+            else f"/media/developer/temp/evkeys {WHEEL_DEV} {GAP_MS} {CENTER} $N")
     # A long telnet command line resets the session, so the steps go into a script, one short line per call.
     script = [
         "cd /tmp; rm -f perf.data perf.txt perf.txt.gz",
         f"N=''; i=0; while [ $i -lt {NOTCHES} ]; do N=\"$N r8:-1\"; i=$((i+1)); done",
         f"{THREADS} snap A",
-        "for p in $(pidof chrome); do echo PROC $p $(tr '\\0' ' ' < /proc/$p/cmdline | grep -o -- '--type=[a-z-]*'); done > procs.txt",
-        f"{PERF} record -a -F 999 -o /tmp/perf.data sleep {SECONDS} >/dev/null 2>&1 &",
+        f"echo SECONDS {seconds} > procs.txt",
+        "for p in $(pidof chrome); do echo PROC $p $(tr '\\0' ' ' < /proc/$p/cmdline | grep -o -- '--type=[a-z-]*'); done >> procs.txt",
+        f"{PERF} record -a -F 999 -o /tmp/perf.data sleep {seconds} >/dev/null 2>&1 &",
         "sleep 0.5",
-        f"/media/developer/temp/evkeys {WHEEL_DEV} {GAP_MS} {CENTER} $N",
+        send,
         "wait",
         f"{THREADS} snap B",
         f"{PERF} script -i perf.data --show-mmap-events -F comm,pid,tid,ip,dso > perf.txt 2>/dev/null",
@@ -54,7 +61,7 @@ def record(out, variant, url):
     for line in script:
         quoted = line.replace("'", "'\\''")
         bench.tv(f"printf '%s\\n' '{quoted}' >> /tmp/scrollperf.sh")
-    print(bench.tv("sh /tmp/scrollperf.sh", timeout=SECONDS + 200).strip().splitlines()[-1:], flush=True)
+    print(bench.tv("sh /tmp/scrollperf.sh", timeout=seconds + 200).strip().splitlines()[-1:], flush=True)
     subprocess.run(["python3", os.path.join(ROOT, "host", "tvfetch.py"), bench.TV, "/tmp/perf.txt.gz", out],
                    check=True, capture_output=True)
     uilat.fire(uilat.close_all())
@@ -115,7 +122,9 @@ def report(path, top_threads):
         samples.append((proc or comm.split("/")[0] + f"[{pid}]", comm, where))
     names = symbolize(sorted(addrs)) if addrs else {}
     total = len(samples)
-    print(f"{total} samples (999 Hz x 4 CPUs x {SECONDS} s = {999 * 4 * SECONDS} max)")
+    m = re.search(r"^SECONDS (\d+)", text, re.M)   # recordings older than recordkeys lack it
+    seconds = int(m.group(1)) if m else SECONDS
+    print(f"{total} samples (999 Hz x 4 CPUs x {seconds} s = {999 * 4 * seconds} max)")
     idle = sum(1 for p, c, w in samples if c == "swapper")
     print(f"idle (swapper): {100 * idle / total:.0f} %")
     by_proc = collections.Counter(p for p, c, w in samples if c != "swapper")
@@ -141,8 +150,9 @@ def report(path, top_threads):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "record":
+    if sys.argv[1] in ("record", "recordkeys"):
+        keys = sys.argv[1] == "recordkeys"
         record(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "-" else "",
-               sys.argv[4] if len(sys.argv) > 4 else URL)
+               sys.argv[4] if len(sys.argv) > 4 else (uilat.PAGE if keys else URL), keys)
     else:
         report(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 6)
