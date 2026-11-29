@@ -17,8 +17,8 @@ import adblock_run
 import bench
 import uilat
 
-APP_TAG = "chromiumtv"
-RUNSH = "/media/developer/apps/usr/palm/applications/com.viiees.chromiumtv/bin/run.sh"
+APP_TAG = os.environ.get("TRIM_APP", "chromiumtv")   # TRIM_APP=cr151p: the same cases on a test build (uilat.APPS)
+RUNSH = f"/media/developer/apps/usr/palm/applications/{uilat.APPS[APP_TAG]}/bin/run.sh"
 # run.sh's own --disable-features list (installed package, WebGPU default included). A second --disable-features in
 # browser.flags replaces it, because the last switch wins, so a variant that adds features repeats it.
 RUNSH_OFF = ("Translate,OptimizationHints,MediaRouter,BackForwardCache,Vulkan,ContextualTasks,ContextualTasksContext,"

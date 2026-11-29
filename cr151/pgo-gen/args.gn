@@ -1,0 +1,3 @@
+# Appended after args.delta.gn for the instrumented build that records our own PGO profile (CR151_ARGS_EXTRA).
+# GN takes the last assignment, so this turns phase 2 (use a profile) into phase 1 (write one).
+chrome_pgo_phase = 1

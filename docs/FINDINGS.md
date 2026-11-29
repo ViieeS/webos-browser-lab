@@ -760,7 +760,7 @@ The tab limit and DRM are left out: the owner set the first aside, and the secon
 | E-AC3 unsupported | No | Few web players need it. Stereo AAC and Opus work |
 | `--no-sandbox` | No, but record it | Real security cost for a daily browser. The sandbox on this kernel and jail is a project, not a fix |
 | TV Tools runs a MAIN-world content script on every page | No | Known structural risk. It also sets the TV user agent that YouTube relies on |
-| PGO with an own profile not tried | No | Speed only. Google's Android arm32 profile ships (Speedometer +11 %), AFDO from ChromeOS measured within noise (section 8, "PGO for the arm32 build") |
+| PGO with an own profile | Done 2026-11-29 | Our TV profile merged with Android's: Speedometer +6 % over Android's alone (`cr151/pgo_tv_ab.txt`). Before it, Google's Android arm32 profile (Speedometer +11 % over AFDO). AFDO from ChromeOS measured within noise (section 8, "PGO for the arm32 build") |
 | crossbench and the typing-latency web test not tried | No | Tooling only. Chromium's own histograms already measure UI latency |
 | Higher NDL CPU than cr120 (50–100 against 24–56 jiffies per 8 s) | No | No user-visible effect: 0 dropped up to 4K |
 
@@ -1264,7 +1264,7 @@ Submitted rows carry the link; the rest are not submitted.
   B A, GPU on): Speedometer 0.794 against 0.786 (+1.1 %), Wikipedia load 3617 against 3755 ms (−3.7 %), omnibox key to
   screen 103 against 104 ms. The ranges overlap in every case, nothing got slower. Raw: `cr151/afdo_ab.txt`. Installed
   with the owner's yes, as it also carries 0112.
-- **The Android arm32 profile is pinned on our tag.** `chrome/build/android-arm32.pgo.txt` on 151.0.7922.106 names
+- **The Android arm32 profile is pinned on our tag.** `chrome/build/android-arm32.pgo.txt` in our 151.0.7922.108 tree names
   `chrome-android32-main-1782755966-…profdata`, the branch point, so Google builds its Android Chrome 151 with it.
   It is the same architecture and the same 32-bit V8 as ours. The bucket stores it gzip-encoded (63.5 MB) and serves it
   unpacked (227 MB, 843 193 functions): the `x-goog-hash` md5 matches the stored gzip bytes, not the served file.
@@ -1274,6 +1274,13 @@ Submitted rows carry the link; the rest are not submitted.
   same. The installed app is 237 MB against 258 MB with AFDO. Raw: `cr151/pgo_ab.txt`. Installed with the owner's
   yes. An Android profile from the same tag carries over because the hot code (V8, Blink, Skia) is shared, and clang
   skips the functions whose code differs on Linux.
+- **Own TV profile, measured 2026-11-29: Speedometer +6 % over Android's.** One recording session on the instrumented
+  build (`cr151/pgo-gen`, `bench/pgo_record.py`: live sites with wheel and arrows, omnibox, tabs, YouTube `/tv`, video).
+  Every process writes a 160 MB counter image, and Chromium spreads children over four `child_pool-N.profraw` files,
+  so `bench/pgo_tv.sh prep` hard-links them into one. SAM's close kills the browser before its write ends, so
+  `pgo_tv.sh close` sends SIGTERM and waits. Merged with the Android profile, ours at weight 4 (their counts are
+  about 4x ours). With 0113 in both builds: Speedometer 0.970 against 0.915 (no overlap, not in the recording),
+  Wikipedia load not worse, omnibox 91 against 98 ms (in-sample). Raw: `cr151/pgo_tv_ab.txt`.
 
 ### Spatial navigation: the walk is not where the time goes (2026-11-25)
 

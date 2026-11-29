@@ -10,6 +10,12 @@ set -euo pipefail
 rm -rf /opt/cn && cp -r /cr151/upstream/source /opt/cn
 cp /cr151/patches/*.patch /opt/cn/patches/
 cat /cr151/args.delta.gn /cr151/args.host.gn >> /opt/cn/args.gn
+# A variant build next to out/tv: CR151_OUT names its build directory under src/out, CR151_ARGS_EXTRA an args file
+# (path inside /cr151) appended last, e.g. pgo-gen/args.gn for the instrumented PGO build.
+if [ -n "${CR151_ARGS_EXTRA:-}" ]; then cat "/cr151/$CR151_ARGS_EXTRA" >> /opt/cn/args.gn; fi
+# CR151_PGO_DATA: another profile in place of pgo_data_path (GN rejects a second assignment in args.gn).
+if [ -n "${CR151_PGO_DATA:-}" ]; then sed -i "s|^pgo_data_path = .*|pgo_data_path = \"$CR151_PGO_DATA\"|" /opt/cn/args.gn; fi
+if [ -n "${CR151_OUT:-}" ]; then sed -i "s|^OUT=\$SRC/out/tv |OUT=\$SRC/out/$CR151_OUT |" /opt/cn/container/lib.sh; fi
 # arm64 build host: the compat sysroot step runs wayland-scanner 1.18 from an amd64 .deb; take the arm64 one.
 sed -i 's|http://archive.ubuntu.com/ubuntu/pool/main/w/wayland/libwayland-bin_1.18.0-1ubuntu0.1_amd64.deb|http://ports.ubuntu.com/ubuntu-ports/pool/main/w/wayland/libwayland-bin_1.18.0-1ubuntu0.1_arm64.deb|' \
 	/opt/cn/container/build-sysroot-compat.sh

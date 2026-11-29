@@ -5,6 +5,14 @@
 . /opt/cn/container/lib.sh
 need_sysroot
 need_builtins
+# the instrumented PGO build links the profile runtime from the same directory (build-profile-rt.sh)
+# (clang names the armv7 triple for chrome, the plain arm one for some shared libraries such as libGLESv2)
+if [ -f "$W/builtins/libclang_rt.profile.a" ]; then
+	R=$(dirname "$(dirname "$BUILTINS")")/arm-unknown-linux-gnueabihf
+	mkdir -p "$R"
+	cp -p "$W/builtins/libclang_rt.profile.a" "$(dirname "$BUILTINS")/"
+	cp -p "$W/builtins/libclang_rt.profile.a" "$R/"
+fi
 cd "$SRC"
 mkdir -p "$OUT"
 cmp -s "$CN/args.gn" "$OUT/args.gn" || cp "$CN/args.gn" "$OUT/args.gn"

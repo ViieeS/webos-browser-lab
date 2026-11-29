@@ -1,0 +1,23 @@
+Instrumented PGO build only: write the clang profile before _exit().
+
+Upstream's 0066 leaves main() with _exit() to skip the Mali driver's library destructors, which also skips the
+profile runtime's atexit writer, so the browser process would record nothing. Not part of the shipped series.
+
+--- a/src/chrome/app/chrome_exe_main_aura.cc
++++ b/src/chrome/app/chrome_exe_main_aura.cc
+@@ -14,10 +14,15 @@
+ 
+ extern "C" {
+ int ChromeMain(int argc, const char** argv);
++// Defined by the profile runtime in an instrumented (-fprofile-generate) build.
++int __llvm_profile_write_file(void) __attribute__((weak));
+ }
+ 
+ int main(int argc, const char** argv) {
+   int rv = ChromeMain(argc, argv);
++  if (__llvm_profile_write_file) {
++    __llvm_profile_write_file();
++  }
+   // chromium-native (webOS): leave without the shared libraries' destructors.
+   // The Mali EGL driver's one touches Wayland objects of a display Chrome has
+   // already disconnected, and crashes every exit with the GPU on.

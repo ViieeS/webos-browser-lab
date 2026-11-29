@@ -38,14 +38,16 @@ normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 
   Tools "GPU" (Auto, On, Off) turns it back on (FINDINGS, "GPU turned off by a start that never touched it"). The
   launcher part is upstream PR WebOS-Chromium #40 (merged 2026-11-27, after 1.1.6; drop our copy on the next rebase); `gpu.forced` and the append-mode media.log stay ours.
 - **Deferred:** a second build with their exact args for a byte-level trust check. The owner's call (2026-11-27):
-  after upstream has merged all our open PRs (#41 open), on the release that contains them.
+  after upstream has merged all our open PRs (all merged, #41 last), on the release that contains them (v1.1.7 does
+  not contain #41).
 - **PGO.** No arm32 Linux profile exists (FINDINGS, "PGO for the arm32 build"). ChromeOS's ARM AFDO profile measured
   within noise on 2026-11-27 (Speedometer +1.1 %, Wikipedia load −3.7 %, omnibox the same, `cr151/afdo_ab.txt`) and
   was installed with the owner's yes. Google's Android arm32 PGO profile pinned on our tag won on 2026-11-28 against
   AFDO: Speedometer 0.878 against 0.789 (+11 %, no overlap), Wikipedia load −4.9 %, omnibox and memory the same
   (`cr151/pgo_ab.txt`). Installed with the owner's yes, IPK sha256 `f36539b1…`, copy in `browser/build/ipk-1.1.6-pgo/`.
-  Next, if wanted: an own profile from an instrumented build on the TV, on our scenarios (needs a profile flush before
-  0110's `_exit()`).
+  Own profile, 2026-11-29: recorded on the TV with the instrumented build (`cr151/pgo-gen`, `bench/pgo_record.py`),
+  merged with the Android one (ours x4). Against the Android profile alone, both with 0113: Speedometer 0.970 against
+  0.915 (+6 %, no overlap), Wikipedia load not worse (`cr151/pgo_tv_ab.txt`). Installed with the owner's yes.
 
 - **TV Tools settings hold one start.** Found 2026-11-27: `run.sh` cannot read "Dark theme", "GPU" and upstream's
   "Lite mode" once Chrome moves them into a snappy-compressed LevelDB table, and falls back to the default (FINDINGS,
@@ -62,8 +64,13 @@ Measured with Chromium's own histograms (`cr151/UI_LATENCY.md`, `cr151/INPUT_LAT
   105–108 ms and 34–36 ms; with the GPU off 168–173 ms and 135–136 ms (`cr151/uilat_omnibox_gpu.txt`).
 - **Arrow keys in pages.** Patch 0103 takes Down from 167 to 115 ms. Left: about 80 ms per key inside the
   handler on a long page. Patch 0111 (skip offscreen locked sections) cut the visited elements by 30 % with the same
-  focus, but the time only by about 4 ms, so it is shelved (`cr151/UI_LATENCY.md`). The cost is outside the per-element
-  visit. Next step, if wanted: a sampling profile of the renderer during arrow keys.
+  focus, but the time only by about 4 ms, so it is shelved (`cr151/UI_LATENCY.md`). Sampled 2026-11-28 with perf: about
+  85 ms of renderer CPU per Down key, spread over the walk (candidate rectangles 12 %, ancestor walks about 11 %, part
+  of them from 0103's per-element display-lock lookup). autoconsent adds nothing to keys pressed in a row and about 8
+  ms with pauses. A clear gain needs a walk that does not visit the whole page per key (a larger Blink patch).
+  Patch 0113 (2026-11-29) does that: the walk skips subtrees that lie outside the viewport. Down 109 → 79 ms, with
+  pauses 113 → 76 ms, same focus on three pages (`cr151/UI_LATENCY.md`). It is in `cr151/patches/`; the installed
+  Chromium TV gets it with the next build (owner's go per install).
 - **GPU off by a crash.** Fixed 2026-11-22: every exit with the GPU on crashed (the Mali driver's destructor touches
   the already closed Wayland display in `exit()`), and the launcher then turned the GPU off for every later start
   (`data/gpu.state`). Patch 0110 exits with `_exit()`; installed (IPK sha256 `7b65d4d6…`), and Back and menu > Exit
@@ -101,8 +108,8 @@ Measured with Chromium's own histograms (`cr151/UI_LATENCY.md`, `cr151/INPUT_LAT
   autoconsent rule hides Didomi's consent-or-pay banner and unlocks scrolling, checked on the TV from a temp folder
   ([FINDINGS.md](FINDINGS.md)). Installed 2026-11-25 (`bench/results/consent/shipped_110_cop.txt`). A Sourcepoint consent-or-pay rule waits for a site
   that shows one.
-- **Upstream PRs:** WebOS-Chromium #41 (0112 as their 0071, TV Tools settings survive more than one start) is
-  waiting. Merged: #40 (launcher: only a crash signal counts against the GPU) on 2026-11-27, after their 1.1.6 tag,
+- **Upstream PRs:** none open. Merged: #41 (0112 as their 0071, TV Tools settings survive more than one start) after
+  their v1.1.7 tag, #40 (launcher: only a crash signal counts against the GPU) on 2026-11-27, after their 1.1.6 tag,
   #27 (0109 as their 0062) into their 1.1.0, #30 (0110 as their 0066) into 1.1.1 (2026-11-24), #22 (fonts.conf) into 1.1.5. See [FINDINGS.md](FINDINGS.md#8-upstream-candidates).
 - **WebKit fixes** ([FINDINGS.md](FINDINGS.md#8-upstream-candidates), checked against WebKit main 2026-11-27): 0010,
   0012 and 0015 cannot go upstream (2.54 removed the 32-bit JIT they fix), 0011 is fixed there already. 0014 (sticky
