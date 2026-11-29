@@ -47,7 +47,7 @@ normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 
   (`cr151/pgo_ab.txt`). Installed with the owner's yes, IPK sha256 `f36539b1…`, copy in `browser/build/ipk-1.1.6-pgo/`.
   Own profile, 2026-11-29: recorded on the TV with the instrumented build (`cr151/pgo-gen`, `bench/pgo_record.py`),
   merged with the Android one (ours x4). Against the Android profile alone, both with 0113: Speedometer 0.970 against
-  0.915 (+6 %, no overlap), Wikipedia load not worse (`cr151/pgo_tv_ab.txt`). Installed with the owner's yes.
+  0.915 (+6 %, no overlap), Wikipedia load not worse (`cr151/pgo_tv_ab.txt`). Installed with the owner's yes. Proposed upstream as issue #43 (2026-11-29).
 
 - **TV Tools settings hold one start.** Found 2026-11-27: `run.sh` cannot read "Dark theme", "GPU" and upstream's
   "Lite mode" once Chrome moves them into a snappy-compressed LevelDB table, and falls back to the default (FINDINGS,
