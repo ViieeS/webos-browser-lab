@@ -66,5 +66,15 @@ s/\n(\s+)return this\.findCmp\(retries - 1\);/\n$1await cnWaitForUserIdle();\n$1
 s/^("use strict";\n\(\(\) => \{\n)/$1  var cnLastInput = 0;\n  for (const t of ["wheel", "scroll", "keydown"]) addEventListener(t, () => { cnLastInput = performance.now(); }, { capture: true, passive: true });\n  async function cnWaitForUserIdle() { while (performance.now() - cnLastInput < 1e3) await new Promise((r) => setTimeout(r, 250)); }\n/;
 ' "$CS"
 	[ "$(grep -c cnWaitForUserIdle "$CS")" = 2 ] || die "lean-frames: the idle wait did not apply"
+	# The idle wait left 26 ms frames against 18 ms without the add-on: a retry starts in the pauses between scroll
+	# bursts and runs every rule's detection in one task (INPUT_LATENCY.md). Retries now wait 0.5, 1, then 2 s instead
+	# of 0.5 s each, and the rules run in tasks of 32, so a key or a frame can come between them.
+	perl -0pi -e '
+s/const waitFor2 = \[this\.domActions\.wait\(500\)\];/const waitFor2 = [this.domActions.wait(Math.min(500 * 2 ** (this.state.findCmpAttempts - 1), 2e3))];/;
+s/await Promise\.all\(ruleGroup\.map\(runDetectCmp\)\);/const cnGates = cnChunks(ruleGroup.length);\n        await Promise.all(ruleGroup.map((cmp, i) => cnGates[i >> 5].then(() => runDetectCmp(cmp))));/;
+s/(\n  async function cnWaitForUserIdle\(\) .*?\n)/$1  function cnChunks(n) { const g = []; let p = Promise.resolve(); for (let i = 0; i < n; i += 32) { g.push(p); p = p.then(() => new Promise((r) => setTimeout(r, 0))); } return g; }\n/;
+' "$CS"
+	[ "$(grep -c -e 'cnChunks' -e 'wait(Math.min(500 \* 2 \*\* (this.state.findCmpAttempts - 1), 2e3))' "$CS")" = 3 ] ||
+		die "lean-frames: the retry backoff or the rule chunks did not apply"
 	;;
 esac

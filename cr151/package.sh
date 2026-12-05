@@ -56,9 +56,11 @@ grep -q -- '--disable-field-trial-config' "$CN/package/run.sh" ||
 [ "$(grep -c -- '^		--disable-field-trial-config \\$' "$CN/package/run.sh")" = 1 ] || die "run.sh: --disable-field-trial-config not added"
 # The one study of that config that made JS faster: V8SqrtAllocationLimits, whose params are V8's own defaults. With
 # it Speedometer is 0.737 against 0.722 with the config on and 0.711 without (TRIM_CANDIDATES.md, "Results").
+# --optimize-for-size goes: without it Speedometer +2.9 % and Wikipedia load -8 %, swap on heavy pages the same
+# (docs/audit/2026-12-04-ab-results.md, B1).
 grep -q -- '--sqrt-allocation-limits' "$CN/package/run.sh" ||
-	sed -i 's|--js-flags="--max-old-space-size=192 --optimize-for-size$JS_LITE"|--js-flags="--max-old-space-size=192 --optimize-for-size --sqrt-allocation-limits$JS_LITE"|' "$CN/package/run.sh"
-grep -q -- '--optimize-for-size --sqrt-allocation-limits\$JS_LITE"' "$CN/package/run.sh" || die "run.sh: --sqrt-allocation-limits not added"
+	sed -i 's|--js-flags="--max-old-space-size=192 --optimize-for-size$JS_LITE"|--js-flags="--max-old-space-size=192 --sqrt-allocation-limits$JS_LITE"|' "$CN/package/run.sh"
+grep -q -- '--js-flags="--max-old-space-size=192 --sqrt-allocation-limits\$JS_LITE"' "$CN/package/run.sh" || die "run.sh: --js-flags not rewritten"
 # Wheel notches land without the scroll animation: notch latency 196 -> 142 ms on Wikipedia, 730 -> 556 ms on
 # YouTube (INPUT_LATENCY.md). The owner tried it with the Magic Remote wheel and kept it.
 grep -q -- '--disable-smooth-scrolling' "$CN/package/run.sh" ||

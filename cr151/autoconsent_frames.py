@@ -40,9 +40,11 @@ def main():
     path = f"{root}/manifest.json"
     manifest = json.load(open(path))
     [entry] = manifest["content_scripts"]
-    main_frames = {**entry, "all_frames": False}
+    sub_matches = SOURCEPOINT + [f"*://*.{h}/*" for h in hosts]
+    # all_frames covers the main frame too, so the main-frame entry skips those URLs: otherwise the script runs twice
+    main_frames = {**entry, "all_frames": False, "exclude_matches": sub_matches}
     main_frames.pop("match_origin_as_fallback", None)
-    sub_frames = {**entry, "matches": SOURCEPOINT + [f"*://*.{h}/*" for h in hosts], "all_frames": True}
+    sub_frames = {**entry, "matches": sub_matches, "all_frames": True}
     sub_frames.pop("match_origin_as_fallback", None)
     manifest["content_scripts"] = [main_frames, sub_frames]
     json.dump(manifest, open(path, "w"), indent=2)
