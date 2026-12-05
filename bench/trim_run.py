@@ -15,6 +15,7 @@ import urllib.parse
 
 import adblock_run
 import bench
+import inputlat
 import uilat
 
 APP_TAG = os.environ.get("TRIM_APP", "chromiumtv")   # TRIM_APP=cr151p: the same cases on a test build (uilat.APPS)
@@ -80,7 +81,14 @@ GROUPS = {"v8": [n for n in PLAIN if n.startswith("V8") or n in ("MigrateAutomat
                    "V8SlowHistograms", "PartialPageZeroing"]}
 assert sorted(GROUPS["v8jit"] + GROUPS["v8gc"]) == GROUPS["v8"]
 GROUPS.update({"oldgen": ["V8PreconfigureOldGen"], "sqrt": ["V8SqrtAllocationLimits"],
-               "gcrest": GROUPS["v8gc"][2:]})
+               "gcrest": GROUPS["v8gc"][2:],
+               # TRIM_CANDIDATES.md "memory-positive (re-enable if they help)". MultipleSpareRPHs is left out: run.sh
+               # disables the spare renderer, so its KillSpareRenderOnMemoryPressure has nothing to kill.
+               "mem": ["CanvasHibernationExperimentsV2", "MemoryCoordinatorLastResortGC", "V8MemoryReducerDelay",
+                       "WebGLDiscardBackBuffer"],
+               # control for noft+<group>: the same switches with no study. They replace run.sh's --enable-features,
+               # which drops its dark-theme WebContentsForceDark, so base is no fair control with the theme on.
+               "ctl": []})
 # TRIM_STUDIES=V8Turbolev,V8SparkplugPlus: one more variant "noft+s" with just these
 if os.environ.get("TRIM_STUDIES"):
     GROUPS["s"] = os.environ["TRIM_STUDIES"].split(",")
@@ -89,7 +97,16 @@ VARIANTS = {"base": "", "noft": NOFT, "nopred": NOPRED, "neva": NEVA, "all": f"{
             "noftpred": f"{NOFT} {NOPRED}", "noftmisc": NOFTMISC,
             # the one study that made base faster than noft, as a plain V8 flag (its params are V8's defaults)
             "noftsqrt": f"{NOFT} --enable-features={RUNSH_ON},V8Flag_sqrt_allocation_limits",
-            **{f"noft+{g}": with_studies(names) for g, names in GROUPS.items()}}
+            **{f"noft+{g}": with_studies(names) for g, names in GROUPS.items()},
+            "jsfast": "", "nopre": ""}
+# Variants that browser.flags cannot express. "drop": a switch taken out of the installed run.sh for the launch
+# (inputlat.runsh_drop), because browser.flags is split on spaces and --js-flags holds several V8 flags in one value.
+# "pref": a profile pref, set over CDP on chrome://settings after the launch (FINDINGS.md, "Operating notes"); the
+# other variants get the value the profile had before the run, and the run ends by restoring it.
+SETUP = {"jsfast": {"drop": "--optimize-for-size"},
+         # kDisabled in chrome/browser/preloading/preloading_prefs.h: the only switch that stops the omnibox prerender
+         "nopre": {"pref": ("net.network_prediction_options", 2)}}
+saved_prefs = {}
 for name, flags in VARIANTS.items():
     if flags:
         uilat.VARIANTS[f"trim_{name}"] = flags
@@ -111,12 +128,56 @@ def chrome_gone():
     bench.tv("kill -9 $(pidof chrome) 2>/dev/null; sleep 2")
 
 
-def launch(variant):
+def settings_pref(br, key, value=None):
+    """Reads a profile pref, or sets it when value is given, through chrome.settingsPrivate on a chrome://settings tab."""
+    tid = br.call("Target.createTarget", {"url": "chrome://settings/", "background": True})["targetId"]
+    time.sleep(3)
+    try:
+        if value is None:
+            expr = f"new Promise(r => chrome.settingsPrivate.getPref({json.dumps(key)}, p => r(p.value)))"
+        else:
+            expr = f"new Promise(r => chrome.settingsPrivate.setPref({json.dumps(key)}, {json.dumps(value)}, '', r))"
+        return adblock_run.evaluate(tid, expr, await_promise=True)
+    finally:
+        br.call("Target.closeTarget", {"targetId": tid})
+
+
+def use_prefs(br, variant):
+    want = dict(p["pref"] for p in SETUP.values() if "pref" in p)
+    for key in want:
+        if key not in saved_prefs:
+            saved_prefs[key] = settings_pref(br, key)
+            print(f"pref {key} was {saved_prefs[key]}", flush=True)
+    mine = SETUP.get(variant, {}).get("pref")
+    for key, old in saved_prefs.items():
+        value = mine[1] if mine and mine[0] == key else old
+        if settings_pref(br, key) != value:
+            if not settings_pref(br, key, value):
+                sys.exit(f"{variant}: setPref {key}={value} refused")
+
+
+def restore_prefs(br):
+    for key, old in saved_prefs.items():
+        settings_pref(br, key, old)
+
+
+def launch(variant, names):
     chrome_gone()
-    br = uilat.start(f"{APP_TAG}+trim_{variant}" if VARIANTS[variant] else APP_TAG, START_PAGE)
+    drop = SETUP.get(variant, {}).get("drop")
+    if drop:
+        if inputlat.RUNSH != RUNSH:
+            sys.exit(f"{variant}: inputlat edits {inputlat.RUNSH}, not this app's run.sh")
+        inputlat.runsh_drop(drop)
+    try:
+        br = uilat.start(f"{APP_TAG}+trim_{variant}" if VARIANTS[variant] else APP_TAG, START_PAGE)
+    finally:   # run.sh is read once at the launch, so it goes back before the measurement
+        if drop:
+            print(f"{variant} run.sh: {inputlat.runsh_restore()}", flush=True)
     for t in adblock_run.targets():   # first-run pages would take the foreground
         if t["type"] == "page" and not t["url"].startswith("http"):
             br.call("Target.closeTarget", {"targetId": t["id"]})
+    if any("pref" in SETUP.get(n, {}) for n in names):
+        use_prefs(br, variant)
     br.call("Target.activateTarget", {"targetId": adblock_run.page_target()["id"]})
     return br
 
@@ -163,7 +224,7 @@ def omnipre(variant, br, run):
 
 
 def variations(variant):
-    br = launch(variant)
+    br = launch(variant, [variant])
     tid = br.call("Target.createTarget", {"url": "chrome://version/?show-variations-cmd", "background": True})["targetId"]
     time.sleep(4)
     text = adblock_run.evaluate(tid, "(document.querySelector('#variations-cmd') || {}).innerText || ''") or ""
@@ -187,6 +248,8 @@ def main():
                        ">/dev/null; " for a in bench.BACKGROUND_APPS))
     # the variants repeat run.sh's feature list; stop if the installed run.sh no longer has it
     chrome_gone()
+    if any("drop" in SETUP.get(n, {}) for n in os.environ.get("TRIM_VARIANTS", ",".join(VARIANTS)).split(",")):
+        print(f"run.sh before the run: {inputlat.runsh_restore()}", flush=True)   # a run that died left it edited
     got = bench.tv(f"grep -o -e '--disable-features=[^$]*' {RUNSH}")
     # run.sh (upstream 1.0.0) appends the omnibox and WebGPU features through variables, so only the fixed part is compared
     if RUNSH_OFF.split(",OmniboxDynamicMaxAutocomplete", 1)[0] not in got:
@@ -198,20 +261,32 @@ def main():
             variations(variant)
         return
     stamp = int(time.time()) % 100000
-    for r in range(int(args[0])):
-        for case in args[1:]:
-            for variant in names:
-                run = f"{stamp}-{r}"
-                br = launch(variant)
-                if case == "heavy":
-                    heavy(variant, br, run)
-                elif case == "omnipre":
-                    omnipre(variant, br, run)
-                else:
-                    adblock_run.harness(variant, case, run)
-                    print(f"{variant} {case} #{run} mem: {meminfo()}", flush=True)
-                br.ws.sock.close()
-                uilat.fire(uilat.close_all())
+    try:
+        for r in range(int(args[0])):
+            for case in args[1:]:
+                for variant in names:
+                    run = f"{stamp}-{r}"
+                    br = launch(variant, names)
+                    if case == "heavy":
+                        heavy(variant, br, run)
+                    elif case == "omnipre":
+                        omnipre(variant, br, run)
+                    else:
+                        adblock_run.harness(variant, case, run)
+                        print(f"{variant} {case} #{run} mem: {meminfo()}", flush=True)
+                    br.ws.sock.close()
+                    uilat.fire(uilat.close_all())
+        if saved_prefs:
+            chrome_gone()
+            br = uilat.start(APP_TAG, START_PAGE)
+            restore_prefs(br)
+            print(f"prefs restored: {saved_prefs}", flush=True)
+            saved_prefs.clear()
+            br.ws.sock.close()
+            uilat.fire(uilat.close_all())
+    finally:
+        if saved_prefs:
+            print(f"run stopped: set these prefs back by hand: {saved_prefs}", flush=True)
 
 
 if __name__ == "__main__":

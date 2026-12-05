@@ -11,6 +11,12 @@ MB more browser memory). After the 1.1.0 install: exits with the GPU on end with
 normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 1.1.0's V8 lite mode stays off on the C1
 (747 MB free at start). The build history and numbers are in `cr151/RESULTS.md` and [FINDINGS.md](FINDINGS.md).
 
+- **Audit, 2026-12-03/05** ([report](audit/2026-12-03-devin-cr151-verified.md), A/B in
+  [audit/2026-12-04-ab-results.md](audit/2026-12-04-ab-results.md)). Installed 2026-12-05 with the owner's yes, on the
+  same binary: B1, `--js-flags` without `--optimize-for-size` (Speedometer +2.9 %, Wikipedia load −8 %), and B3,
+  autoconsent retry backoff and rule chunks (fewer long frames and lost wheel notches). Not taken: omnibox prerender
+  pref, gwp_asan/SwiftShader trim, the 2026-12-04 PGO mix (Speedometer −1.6 %). Open: a second run of B4's memory
+  features (+30 MB in one run).
 - **Our patches on 1.1.6:** 0102–0104 and 0107. 0109 is their 0062 since 1.1.0, 0110 their 0066 since 1.1.1, and our fonts.conf is theirs since 1.1.5. The others went upstream: see the upstream table in
   [FINDINGS.md](FINDINGS.md#8-upstream-candidates).
 - **Rebase recipe.** Replace `cr151/upstream/source` with `git archive <sha> source` of WebOS-Chromium, record the
@@ -69,8 +75,8 @@ Measured with Chromium's own histograms (`cr151/UI_LATENCY.md`, `cr151/INPUT_LAT
   of them from 0103's per-element display-lock lookup). autoconsent adds nothing to keys pressed in a row and about 8
   ms with pauses. A clear gain needs a walk that does not visit the whole page per key (a larger Blink patch).
   Patch 0113 (2026-11-29) does that: the walk skips subtrees that lie outside the viewport. Down 109 → 79 ms, with
-  pauses 113 → 76 ms, same focus on three pages (`cr151/UI_LATENCY.md`). It is in `cr151/patches/`; the installed
-  Chromium TV gets it with the next build (owner's go per install).
+  pauses 113 → 76 ms, same focus on three pages (`cr151/UI_LATENCY.md`). Installed with the PGO
+  mix build on 2026-11-29.
 - **GPU off by a crash.** Fixed 2026-11-22: every exit with the GPU on crashed (the Mali driver's destructor touches
   the already closed Wayland display in `exit()`), and the launcher then turned the GPU off for every later start
   (`data/gpu.state`). Patch 0110 exits with `_exit()`; installed (IPK sha256 `7b65d4d6…`), and Back and menu > Exit

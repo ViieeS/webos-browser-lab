@@ -1,0 +1,61 @@
+# B7.1, 2026-12-05, full run. A = installed chromiumtv (2026-11-29 mix, weight 4), B = cr151p = out/tvpgo
+# (2026-12-04 mix, weight 20, chrome md5 c29f3980). TV after a cold boot (WOL), run started 4 min after boot.
+# Warm-up TRIM_APP=cr151p trim_run.py 1 load-wiki, then A B B A, each TRIM_APP=<app> TRIM_VARIANTS=base trim_run.py 3 speedometer load-wiki.
+# Replaces b71_pgo1204_partial.txt (2026-12-04, stopped after block A).
+ 00:23:43 up 4 min,  0 users,  load average: 13.35, 8.38, 3.59
+=== warmup cr151p 00:23:44
+warmup base load-wiki #30289-0: load_ms=4056 rss_browser_kb=163424 rss_ext_kb=134380 rss_total_kb=449616
+warmup base load-wiki #30289-0 mem: MemAvailable: 705376 kB SwapTotal: 614396 kB SwapFree: 465568 kB
+=== chromiumtv 00:26:57
+chromiumtv base speedometer #30534-0: score=0.971 wall_s=85 rss_browser_kb=231432 rss_ext_kb=111400 rss_total_kb=546608
+chromiumtv base speedometer #30534-0 mem: MemAvailable: 668668 kB SwapTotal: 614396 kB SwapFree: 359512 kB
+chromiumtv base load-wiki #30534-0: load_ms=3062 rss_browser_kb=177584 rss_ext_kb=142312 rss_total_kb=479060
+chromiumtv base load-wiki #30534-0 mem: MemAvailable: 723516 kB SwapTotal: 614396 kB SwapFree: 436360 kB
+chromiumtv base speedometer #30534-1: score=0.971 wall_s=85 rss_browser_kb=243496 rss_ext_kb=125556 rss_total_kb=571952
+chromiumtv base speedometer #30534-1 mem: MemAvailable: 645500 kB SwapTotal: 614396 kB SwapFree: 417192 kB
+chromiumtv base load-wiki #30534-1: load_ms=2793 rss_browser_kb=184104 rss_ext_kb=142844 rss_total_kb=493228
+chromiumtv base load-wiki #30534-1 mem: MemAvailable: 714592 kB SwapTotal: 614396 kB SwapFree: 427432 kB
+chromiumtv base speedometer #30534-2: score=0.971 wall_s=84 rss_browser_kb=254064 rss_ext_kb=126356 rss_total_kb=584028
+chromiumtv base speedometer #30534-2 mem: MemAvailable: 640604 kB SwapTotal: 614396 kB SwapFree: 428428 kB
+chromiumtv base load-wiki #30534-2: load_ms=3048 rss_browser_kb=178992 rss_ext_kb=140204 rss_total_kb=475040
+chromiumtv base load-wiki #30534-2 mem: MemAvailable: 728764 kB SwapTotal: 614396 kB SwapFree: 428916 kB
+=== cr151p 00:47:19
+cr151p base speedometer #31755-0: score=0.942 wall_s=86 rss_browser_kb=229400 rss_ext_kb=114076 rss_total_kb=533352
+cr151p base speedometer #31755-0 mem: MemAvailable: 675324 kB SwapTotal: 614396 kB SwapFree: 363648 kB
+cr151p base load-wiki #31755-0: load_ms=3140 rss_browser_kb=188424 rss_ext_kb=137672 rss_total_kb=478960
+cr151p base load-wiki #31755-0 mem: MemAvailable: 726692 kB SwapTotal: 614396 kB SwapFree: 416792 kB
+cr151p base speedometer #31755-1: score=0.947 wall_s=86 rss_browser_kb=247388 rss_ext_kb=123316 rss_total_kb=574388
+cr151p base speedometer #31755-1 mem: MemAvailable: 643176 kB SwapTotal: 614396 kB SwapFree: 413800 kB
+cr151p base load-wiki #31755-1: load_ms=3849 rss_browser_kb=184352 rss_ext_kb=137748 rss_total_kb=478116
+cr151p base load-wiki #31755-1 mem: MemAvailable: 732088 kB SwapTotal: 614396 kB SwapFree: 414456 kB
+cr151p base speedometer #31755-2: score=0.951 wall_s=87 rss_browser_kb=234176 rss_ext_kb=123040 rss_total_kb=558188
+cr151p base speedometer #31755-2 mem: MemAvailable: 657816 kB SwapTotal: 614396 kB SwapFree: 414744 kB
+cr151p base load-wiki #31755-2: load_ms=3549 rss_browser_kb=193232 rss_ext_kb=137600 rss_total_kb=485888
+cr151p base load-wiki #31755-2 mem: MemAvailable: 708460 kB SwapTotal: 614396 kB SwapFree: 415376 kB
+=== cr151p 01:07:16
+cr151p base speedometer #32952-0: score=0.972 wall_s=86 rss_browser_kb=247740 rss_ext_kb=123368 rss_total_kb=582780
+cr151p base speedometer #32952-0 mem: MemAvailable: 619904 kB SwapTotal: 614396 kB SwapFree: 415548 kB
+cr151p base load-wiki #32952-0: load_ms=3579 rss_browser_kb=199916 rss_ext_kb=137800 rss_total_kb=494004
+cr151p base load-wiki #32952-0 mem: MemAvailable: 698572 kB SwapTotal: 614396 kB SwapFree: 415724 kB
+cr151p base speedometer #32952-1: score=0.966 wall_s=86 rss_browser_kb=247188 rss_ext_kb=123336 rss_total_kb=569248
+cr151p base speedometer #32952-1 mem: MemAvailable: 621860 kB SwapTotal: 614396 kB SwapFree: 419992 kB
+cr151p base load-wiki #32952-1: load_ms=3270 rss_browser_kb=180700 rss_ext_kb=137620 rss_total_kb=472688
+cr151p base load-wiki #32952-1 mem: MemAvailable: 703768 kB SwapTotal: 614396 kB SwapFree: 424260 kB
+cr151p base speedometer #32952-2: score=0.966 wall_s=85 rss_browser_kb=243544 rss_ext_kb=123200 rss_total_kb=571228
+cr151p base speedometer #32952-2 mem: MemAvailable: 618044 kB SwapTotal: 614396 kB SwapFree: 424360 kB
+cr151p base load-wiki #32952-2: load_ms=2919 rss_browser_kb=190904 rss_ext_kb=137504 rss_total_kb=486336
+cr151p base load-wiki #32952-2 mem: MemAvailable: 690660 kB SwapTotal: 614396 kB SwapFree: 424372 kB
+=== chromiumtv 01:27:11
+chromiumtv base speedometer #34148-0: score=0.970 wall_s=85 rss_browser_kb=234996 rss_ext_kb=115472 rss_total_kb=544456
+chromiumtv base speedometer #34148-0 mem: MemAvailable: 657516 kB SwapTotal: 614396 kB SwapFree: 350552 kB
+chromiumtv base load-wiki #34148-0: load_ms=2999 rss_browser_kb=180368 rss_ext_kb=142580 rss_total_kb=477260
+chromiumtv base load-wiki #34148-0 mem: MemAvailable: 725612 kB SwapTotal: 614396 kB SwapFree: 407468 kB
+chromiumtv base speedometer #34148-1: score=0.992 wall_s=84 rss_browser_kb=250640 rss_ext_kb=125492 rss_total_kb=594832
+chromiumtv base speedometer #34148-1 mem: MemAvailable: 625544 kB SwapTotal: 614396 kB SwapFree: 388252 kB
+chromiumtv base load-wiki #34148-1: load_ms=2988 rss_browser_kb=183668 rss_ext_kb=142180 rss_total_kb=477772
+chromiumtv base load-wiki #34148-1 mem: MemAvailable: 735192 kB SwapTotal: 614396 kB SwapFree: 399708 kB
+chromiumtv base speedometer #34148-2: score=0.965 wall_s=85 rss_browser_kb=249224 rss_ext_kb=125260 rss_total_kb=590880
+chromiumtv base speedometer #34148-2 mem: MemAvailable: 618672 kB SwapTotal: 614396 kB SwapFree: 395036 kB
+chromiumtv base load-wiki #34148-2: load_ms=3501 rss_browser_kb=178984 rss_ext_kb=139768 rss_total_kb=472984
+chromiumtv base load-wiki #34148-2 mem: MemAvailable: 727952 kB SwapTotal: 614396 kB SwapFree: 396592 kB
+=== done 01:47:08

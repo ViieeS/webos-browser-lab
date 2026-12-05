@@ -1,0 +1,7 @@
+
+# A/B build (CR151_ARGS_EXTRA=args.trim.gn): TRIM_CANDIDATES.md rows 8 and 10.
+# Software GL: the TV draws with its own GLES driver. Vulkan and Dawn stay on: the Ozone shared-image code includes
+# Dawn and uses VulkanContextProvider unconditionally, so enable_vulkan/use_dawn = false fail to compile (gn gen passes).
+enable_swiftshader = false
+# Sampling heap-corruption detector whose reports go to crash upload, which this build does not do.
+enable_gwp_asan = false

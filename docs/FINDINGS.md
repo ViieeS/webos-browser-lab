@@ -1042,6 +1042,12 @@ Details and tables: `browser/cr151/INPUT_LATENCY.md`. Raw: `browser/cr151/inputl
   exit-hang fix (0108, upstream 0058) shutdown never got that far. Patch 0110 leaves with `_exit()` after
   `ChromeMain`: Chrome has no exit-time destructors and has written its profile by then. Installed and checked the
   same day (Back and menu > Exit: status 0, 4 of 4); upstream PR #30 as their 0066.
+- **The launcher `bin/run` itself dumps core into the app directory, rarely** (found 2026-12-04, not investigated).
+  `ulimit -c 0` in run.sh covers only Chrome. Two cores in `com.viiees.chromiumtv/`, out of dozens of bench closes that
+  day: `core.25815` (02:39 UTC, SIGILL in libc +0xd8650 called from libffi) and `core.2714` (07:15 UTC, at the end of a
+  `trim_run.py heavy` round: SIGBUS in `bin/run`'s own text, file page 5 + 0x47f0, other threads in glib's poll). 145
+  and 173 MB sparse, about 10 and 12 MB on disk. Parsed from the first 64 KB of each core. Both cores deleted
+  2026-12-05 with the owner's yes, nothing kept.
 - **Key injection after a reboot.** `event10` ("LGE Network Input") exists only while a network remote is connected.
   `event8` ("IoT keypad") also reaches pages; `event0` ("CHECK INPUT") is read by surface-manager, but its keys never
   reach a page (checked with a `keydown` listener). `uilat.EVKEYS` falls back to `event8`.
@@ -1142,7 +1148,7 @@ Raw: `cr151/rebase_speedometer.txt`, `rebase_exit.txt`, `rebase_lasttab.txt`, `r
 ### Moving files
 
 - `tvput.py` over telnet moved about 3 MB/min and stalled at 30 MB (the TV rebooted).
-- `browser/host/tvstream.py` streams one telnet session into a single `base64 -d` with `stty -echo`: about 5 MB/s, md5 checked. Use it.
+- `browser/host/tvstream.py` streams one telnet session into a single `base64 -d` with `stty -echo`: about 5 MB/s, md5 checked. Use it. On 2026-12-04 it once hung after the last byte, before its md5 line: the file on the TV was complete. Check `md5sum` on the TV yourself before you kill it, and do not chain an install after it with `&&`.
 - `browser/host/tvfetch.py` pulls files back the same way (about 5.8 MB/s).
 - The TV's curl to an http.server on the build Mac got "Connection reset by peer" (Mac sandbox or firewall). `nc -l` on the Mac was denied. The TV's nc cannot listen.
 - A script uploaded with `tvstream.py` is not executable. `chmod +x` it or call it via `sh`.
@@ -1192,6 +1198,8 @@ Raw: `cr151/rebase_speedometer.txt`, `rebase_exit.txt`, `rebase_lasttab.txt`, `r
 
 - Docker on colima (aarch64). After a host reboot the colima VM and its volumes may be gone. Keep build scripts reproducible from scratch.
 - `docker pause` frees CPU but not RAM. `colima stop` frees RAM and kills the build, which resumes with `build.sh all`.
+- cr151 does not compile with `enable_vulkan = false` or `use_dawn = false`, although `gn gen` accepts both (2026-12-03, `cr151/args.trim.gn`). `use_dawn = false` also needs `skia_use_dawn = false` (else `#error SKIA_USE_DAWN used without USE_DAWN`), and then `ozone_image_backing_factory.cc` uses `viz::VulkanContextProvider` and includes Dawn outside any build flag. Turning them off needs a patch. Check a new GN argument by compiling, not by `gn gen` alone.
+- `enable_swiftshader = false` plus `enable_gwp_asan = false` saves 24 KB on the TV and nothing measurable at run time (2026-12-04, `bench/results/audit-ab/b6_trim.txt`: Speedometer 0.972 against 0.971, `heavy` MemAvailable 379 against 370 MB, A B B A). The upstream `package/mkipk.py` already drops `libvk_swiftshader.so`, `libvulkan.so.1` and the ICD json from the IPK (`drop`, line 131), and with Vulkan on the build still links `libvk_swiftshader.so`. Not worth a rebuild.
 
 - The WPE host logs one `START pid=<pid> params=<json>` line per launch (`host/main.c`). `bench.py` turns a second START into `killed=N`. That is how to tell a memchute autoReload from a manual relaunch.
 - State of the TV after 2026-11-17: WPE runs the final library (`a55cssjit` = a55 + 0013 v2 + 0014 v2 + 0015) with mimalloc preloaded by default. cr120, cr151 0.0.66, the own cr151 build (`com.viiees.cr151`) and the benchmark set stay installed. The leftovers of earlier experiments were removed, see [ARTIFACTS.md](ARTIFACTS.md).
@@ -1281,6 +1289,21 @@ Submitted rows carry the link; the rest are not submitted.
   `pgo_tv.sh close` sends SIGTERM and waits. Merged with the Android profile, ours at weight 4 (their counts are
   about 4x ours). With 0113 in both builds: Speedometer 0.970 against 0.915 (no overlap, not in the recording),
   Wikipedia load not worse, omnibox 91 against 98 ms (in-sample). Raw: `cr151/pgo_tv_ab.txt`.
+- **Recording traps, found 2026-12-04 on a second recording.**
+  - The instrumented build writes where `LLVM_PROFILE_FILE` points, else into the current directory, which `run.sh`
+    sets to `/tmp/<app>` (RAM): the first launch after install put 560 MB there. On 2026-11-29 the export was added
+    to the installed `run.sh` by hand and never reached the repository. `bench/pgo_tv.sh prep` now adds it; run prep
+    after every install and before the first launch.
+  - A session's total count depends on its length: 3.2e9 on 2026-12-04 against 17.6e9 on 2026-11-29, while Android's
+    profile has 62.8e9. The fixed weight 4 matched the totals only for the first session, so
+    `cr151/pgo-gen/merge.sh` now computes the weight that makes ours equal Android's (20 for 2026-12-04).
+  - The 2026-12-04 session covers MSE (`SourceBufferStream::Append` 581 against 0) but not dav1d (0 against 2183):
+    H.264 and VP9 decode outside `chrome`, so only software AV1 shows up, and this session had none.
+- **The 2026-12-04 mix is worse than the shipped 2026-11-29 one, measured 2026-12-05.** Installed app against `out/tvpgo`
+  with the 2026-12-04 mix at weight 20, A B B A by 3 rounds: Speedometer 0.973 against 0.957 (−1.6 %, B lower in both
+  blocks), Wikipedia load median 3024 against 3410 ms. Keep the 2026-11-29 profile. The cause was not looked for. A guess:
+  the shorter session, scaled ×20 to Android's total, brings its skews along. Raw:
+  `bench/results/audit-ab/b71_pgo1204.txt`.
 
 ### Spatial navigation: the walk is not where the time goes (2026-11-25)
 

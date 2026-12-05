@@ -1,0 +1,26 @@
+pref net.network_prediction_options was 1
+base omnipre #45284-0: nav={"url":"http://127.0.0.1:8099/pages/spatnav.html","act":0,"load":761} typed: MemAvailable: 736804 kB SwapTotal: 614396 kB SwapFree: 125720 kB rss_browser_kb=170568 rss_ext_kb=80532 rss_total_kb=353688 hist: Prerender.Experimental.PrerenderProcessReuseAvailability n=1 mean=3.0 p50>=3
+nopre omnipre #45284-0: nav={"url":"http://127.0.0.1:8099/pages/spatnav.html","act":0,"load":1354} typed: MemAvailable: 645028 kB SwapTotal: 614396 kB SwapFree: 133056 kB rss_browser_kb=184236 rss_ext_kb=131820 rss_total_kb=444404 hist: Prerender.Experimental.PrerenderProcessReuseAvailability n=1 mean=3.0 p50>=3
+base heavy #45284-0: s=221 pages=6 ok=6 busy=0 MemAvailable: 290960 kB SwapTotal: 614396 kB SwapFree: 12208 kB rss_browser_kb=236384 rss_ext_kb=58896 rss_total_kb=780212
+nopre heavy #45284-0: s=221 pages=6 ok=6 busy=0 MemAvailable: 286228 kB SwapTotal: 614396 kB SwapFree: 812 kB rss_browser_kb=244896 rss_ext_kb=98768 rss_total_kb=813868
+base speedometer #45284-0: score=0.950 wall_s=89 rss_browser_kb=245364 rss_ext_kb=127276 rss_total_kb=591120
+base speedometer #45284-0 mem: MemAvailable: 561784 kB SwapTotal: 614396 kB SwapFree: 100872 kB
+nopre speedometer #45284-0: score=0.978 wall_s=85 rss_browser_kb=254916 rss_ext_kb=127516 rss_total_kb=589200
+nopre speedometer #45284-0 mem: MemAvailable: 543120 kB SwapTotal: 614396 kB SwapFree: 102760 kB
+base omnipre #45284-1: nav={"url":"http://127.0.0.1:8099/pages/spatnav.html","act":0,"load":1351} typed: MemAvailable: 662616 kB SwapTotal: 614396 kB SwapFree: 103456 kB rss_browser_kb=184192 rss_ext_kb=141072 rss_total_kb=453588 hist: Prerender.Experimental.PrerenderProcessReuseAvailability n=1 mean=3.0 p50>=3
+nopre omnipre #45284-1: nav={"url":"http://127.0.0.1:8099/pages/spatnav.html","act":0,"load":1530} typed: MemAvailable: 651240 kB SwapTotal: 614396 kB SwapFree: 114764 kB rss_browser_kb=181420 rss_ext_kb=133012 rss_total_kb=443344 hist: Prerender.Experimental.PrerenderProcessReuseAvailability n=1 mean=3.0 p50>=3
+base heavy #45284-1: s=221 pages=6 ok=6 busy=0 MemAvailable: 312516 kB SwapTotal: 614396 kB SwapFree: 5956 kB rss_browser_kb=253108 rss_ext_kb=20680 rss_total_kb=730108
+nopre heavy #45284-1: s=222 pages=6 ok=6 busy=0 MemAvailable: 306616 kB SwapTotal: 614396 kB SwapFree: 2312 kB rss_browser_kb=251412 rss_ext_kb=75136 rss_total_kb=825528
+base speedometer #45284-1: score=0.978 wall_s=88 rss_browser_kb=249792 rss_ext_kb=127908 rss_total_kb=567160
+base speedometer #45284-1 mem: MemAvailable: 575992 kB SwapTotal: 614396 kB SwapFree: 96320 kB
+nopre speedometer #45284-1: score=1.00 wall_s=84 rss_browser_kb=262320 rss_ext_kb=127264 rss_total_kb=594520
+nopre speedometer #45284-1 mem: MemAvailable: 523192 kB SwapTotal: 614396 kB SwapFree: 102344 kB
+base omnipre #45284-2: nav={"url":"http://127.0.0.1:8099/pages/spatnav.html","act":0,"load":1446} typed: MemAvailable: 670400 kB SwapTotal: 614396 kB SwapFree: 102708 kB rss_browser_kb=185136 rss_ext_kb=132356 rss_total_kb=446300 hist: Prerender.Experimental.PrerenderProcessReuseAvailability n=1 mean=3.0 p50>=3
+nopre omnipre #45284-2: nav={"url":"http://127.0.0.1:8099/pages/spatnav.html","act":0,"load":1378} typed: MemAvailable: 658440 kB SwapTotal: 614396 kB SwapFree: 105728 kB rss_browser_kb=184536 rss_ext_kb=131836 rss_total_kb=444632 hist: Prerender.Experimental.PrerenderProcessReuseAvailability n=1 mean=3.0 p50>=3
+base heavy #45284-2: s=221 pages=6 ok=6 busy=0 MemAvailable: 281924 kB SwapTotal: 614396 kB SwapFree: 5876 kB rss_browser_kb=244268 rss_ext_kb=22016 rss_total_kb=767696
+nopre heavy #45284-2: s=221 pages=6 ok=6 busy=0 MemAvailable: 348400 kB SwapTotal: 614396 kB SwapFree: 15660 kB rss_browser_kb=240188 rss_ext_kb=30756 rss_total_kb=710972
+base speedometer #45284-2: score=0.962 wall_s=89 rss_browser_kb=235968 rss_ext_kb=127812 rss_total_kb=587756
+base speedometer #45284-2 mem: MemAvailable: 572136 kB SwapTotal: 614396 kB SwapFree: 86228 kB
+nopre speedometer #45284-2: score=0.962 wall_s=85 rss_browser_kb=259780 rss_ext_kb=127668 rss_total_kb=598852
+nopre speedometer #45284-2 mem: MemAvailable: 520024 kB SwapTotal: 614396 kB SwapFree: 88088 kB
+prefs restored: {'net.network_prediction_options': 1}

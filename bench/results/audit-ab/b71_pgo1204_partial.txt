@@ -1,0 +1,20 @@
+# B7.1, 2026-12-04, stopped by the owner after block A (TV needed). A = installed chromiumtv (2026-11-29 mix, weight 4),
+# B = cr151p = out/tvpgo (2026-12-04 mix, weight 20, chrome md5 c29f3980). Planned: warm-up TRIM_APP=cr151p trim_run.py 1 load-wiki,
+# then A B B A, each TRIM_APP=<app> TRIM_VARIANTS=base trim_run.py 3 speedometer load-wiki. Block B had no finished round.
+=== warmup cr151p 10:31:55
+warmup base load-wiki #80432-0: load_ms=3209 rss_browser_kb=189488 rss_ext_kb=140148 rss_total_kb=486032
+warmup base load-wiki #80432-0 mem: MemAvailable: 631036 kB SwapTotal: 614396 kB SwapFree: 64016 kB
+=== chromiumtv 10:35:28
+chromiumtv base speedometer #80644-0: score=0.961 wall_s=89 rss_browser_kb=238856 rss_ext_kb=125420 rss_total_kb=551180
+chromiumtv base speedometer #80644-0 mem: MemAvailable: 598032 kB SwapTotal: 614396 kB SwapFree: 58292 kB
+chromiumtv base load-wiki #80644-0: load_ms=3007 rss_browser_kb=178868 rss_ext_kb=142092 rss_total_kb=475292
+chromiumtv base load-wiki #80644-0 mem: MemAvailable: 652364 kB SwapTotal: 614396 kB SwapFree: 68340 kB
+chromiumtv base speedometer #80644-1: score=0.980 wall_s=85 rss_browser_kb=254172 rss_ext_kb=124924 rss_total_kb=583948
+chromiumtv base speedometer #80644-1 mem: MemAvailable: 551224 kB SwapTotal: 614396 kB SwapFree: 68892 kB
+chromiumtv base load-wiki #80644-1: load_ms=3098 rss_browser_kb=180580 rss_ext_kb=142284 rss_total_kb=475048
+chromiumtv base load-wiki #80644-1 mem: MemAvailable: 623404 kB SwapTotal: 614396 kB SwapFree: 69176 kB
+chromiumtv base speedometer #80644-2: score=0.981 wall_s=86 rss_browser_kb=251900 rss_ext_kb=125868 rss_total_kb=588432
+chromiumtv base speedometer #80644-2 mem: MemAvailable: 523000 kB SwapTotal: 614396 kB SwapFree: 77188 kB
+chromiumtv base load-wiki #80644-2: load_ms=3163 rss_browser_kb=178316 rss_ext_kb=140012 rss_total_kb=475244
+chromiumtv base load-wiki #80644-2 mem: MemAvailable: 607616 kB SwapTotal: 614396 kB SwapFree: 86956 kB
+=== cr151p 11:02:53

@@ -73,6 +73,9 @@ VARIANTS = {"nosmooth": "--disable-smooth-scrolling",
             "noext": f"--load-extension={CTV}/data/ext/tvtools",
             # uBOL left to a packed install (External Extensions), autoconsent kept
             "noubol": f"--load-extension={CTV}/data/ext/tvtools,{CTV}/browser/ext/autoconsent",
+            # a test build of autoconsent in place of the shipped one: cr151/autoconsent.sh lean-frames, copied to
+            # the TV as /media/developer/temp/acnext/autoconsent
+            "acnext": f"--load-extension={CTV}/data/ext/tvtools,/media/developer/temp/acnext/autoconsent",
             # since uBOL ships as a CRX it survives --load-extension: only --disable-extensions-except drops it
             "onlytvt": f"--load-extension={CTV}/data/ext/tvtools --disable-extensions-except={CTV}/data/ext/tvtools",
             "zeroext": "--disable-extensions",

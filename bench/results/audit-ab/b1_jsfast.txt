@@ -1,0 +1,53 @@
+run.sh before the run: none
+base speedometer #39234-0: score=0.941 wall_s=90 rss_browser_kb=217996 rss_ext_kb=107760 rss_total_kb=512708
+base speedometer #39234-0 mem: MemAvailable: 502504 kB SwapTotal: 614396 kB SwapFree: 245784 kB
+jsfast run.sh: restored
+jsfast speedometer #39234-0: score=0.982 wall_s=85 rss_browser_kb=243272 rss_ext_kb=125404 rss_total_kb=568780
+jsfast speedometer #39234-0 mem: MemAvailable: 468100 kB SwapTotal: 614396 kB SwapFree: 259468 kB
+base load-wiki #39234-0: load_ms=3171 rss_browser_kb=178492 rss_ext_kb=142324 rss_total_kb=487364
+base load-wiki #39234-0 mem: MemAvailable: 527224 kB SwapTotal: 614396 kB SwapFree: 298520 kB
+jsfast run.sh: restored
+jsfast load-wiki #39234-0: load_ms=3086 rss_browser_kb=183468 rss_ext_kb=142624 rss_total_kb=476892
+jsfast load-wiki #39234-0 mem: MemAvailable: 531016 kB SwapTotal: 614396 kB SwapFree: 299828 kB
+base heavy #39234-0: s=222 pages=6 ok=6 busy=0 MemAvailable: 310792 kB SwapTotal: 614396 kB SwapFree: 98608 kB rss_browser_kb=212076 rss_ext_kb=57112 rss_total_kb=655080
+jsfast run.sh: restored
+jsfast heavy #39234-0: s=221 pages=6 ok=6 busy=0 MemAvailable: 296604 kB SwapTotal: 614396 kB SwapFree: 44584 kB rss_browser_kb=232648 rss_ext_kb=96632 rss_total_kb=763544
+base speedometer #39234-1: score=0.965 wall_s=88 rss_browser_kb=241972 rss_ext_kb=125200 rss_total_kb=557756
+base speedometer #39234-1 mem: MemAvailable: 533132 kB SwapTotal: 614396 kB SwapFree: 198696 kB
+jsfast run.sh: restored
+jsfast speedometer #39234-1: score=0.981 wall_s=84 rss_browser_kb=253772 rss_ext_kb=124976 rss_total_kb=590956
+jsfast speedometer #39234-1 mem: MemAvailable: 503464 kB SwapTotal: 614396 kB SwapFree: 206252 kB
+base load-wiki #39234-1: load_ms=3306 rss_browser_kb=180128 rss_ext_kb=142372 rss_total_kb=479600
+base load-wiki #39234-1 mem: MemAvailable: 601348 kB SwapTotal: 614396 kB SwapFree: 207364 kB
+jsfast run.sh: restored
+jsfast load-wiki #39234-1: load_ms=2874 rss_browser_kb=177160 rss_ext_kb=142504 rss_total_kb=486116
+jsfast load-wiki #39234-1 mem: MemAvailable: 600892 kB SwapTotal: 614396 kB SwapFree: 208072 kB
+base heavy #39234-1: s=221 pages=6 ok=6 busy=0 MemAvailable: 340764 kB SwapTotal: 614396 kB SwapFree: 38108 kB rss_browser_kb=231344 rss_ext_kb=19692 rss_total_kb=683380
+jsfast run.sh: restored
+jsfast heavy #39234-1: s=221 pages=6 ok=6 busy=0 MemAvailable: 322028 kB SwapTotal: 614396 kB SwapFree: 19972 kB rss_browser_kb=244864 rss_ext_kb=20692 rss_total_kb=740156
+base speedometer #39234-2: score=0.968 wall_s=87 rss_browser_kb=257912 rss_ext_kb=125860 rss_total_kb=601048
+base speedometer #39234-2 mem: MemAvailable: 522736 kB SwapTotal: 614396 kB SwapFree: 142288 kB
+jsfast run.sh: restored
+jsfast speedometer #39234-2: score=0.993 wall_s=86 rss_browser_kb=252536 rss_ext_kb=125600 rss_total_kb=586872
+jsfast speedometer #39234-2 mem: MemAvailable: 507172 kB SwapTotal: 614396 kB SwapFree: 156516 kB
+base load-wiki #39234-2: load_ms=3189 rss_browser_kb=180764 rss_ext_kb=142136 rss_total_kb=486676
+base load-wiki #39234-2 mem: MemAvailable: 599128 kB SwapTotal: 614396 kB SwapFree: 157724 kB
+jsfast run.sh: restored
+jsfast load-wiki #39234-2: load_ms=2992 rss_browser_kb=181956 rss_ext_kb=142588 rss_total_kb=490076
+jsfast load-wiki #39234-2 mem: MemAvailable: 592956 kB SwapTotal: 614396 kB SwapFree: 159364 kB
+base heavy #39234-2: s=222 pages=6 ok=6 busy=0 MemAvailable: 319696 kB SwapTotal: 614396 kB SwapFree: 12008 kB rss_browser_kb=250996 rss_ext_kb=53264 rss_total_kb=696876
+jsfast run.sh: restored
+jsfast heavy #39234-2: s=221 pages=6 ok=6 busy=0 MemAvailable: 287068 kB SwapTotal: 614396 kB SwapFree: 31496 kB rss_browser_kb=240676 rss_ext_kb=84780 rss_total_kb=775872
+base speedometer #39234-3: score=0.945 wall_s=87 rss_browser_kb=260984 rss_ext_kb=125388 rss_total_kb=596160
+base speedometer #39234-3 mem: MemAvailable: 511672 kB SwapTotal: 614396 kB SwapFree: 161920 kB
+jsfast run.sh: restored
+jsfast speedometer #39234-3: score=0.975 wall_s=85 rss_browser_kb=254460 rss_ext_kb=125464 rss_total_kb=584948
+jsfast speedometer #39234-3 mem: MemAvailable: 527796 kB SwapTotal: 614396 kB SwapFree: 166432 kB
+base load-wiki #39234-3: load_ms=4721 rss_browser_kb=179952 rss_ext_kb=142472 rss_total_kb=478416
+base load-wiki #39234-3 mem: MemAvailable: 626880 kB SwapTotal: 614396 kB SwapFree: 167112 kB
+jsfast run.sh: restored
+jsfast load-wiki #39234-3: load_ms=2966 rss_browser_kb=180808 rss_ext_kb=142232 rss_total_kb=478396
+jsfast load-wiki #39234-3 mem: MemAvailable: 624592 kB SwapTotal: 614396 kB SwapFree: 167360 kB
+base heavy #39234-3: s=221 pages=6 ok=6 busy=0 MemAvailable: 321588 kB SwapTotal: 614396 kB SwapFree: 15164 kB rss_browser_kb=226804 rss_ext_kb=106996 rss_total_kb=790152
+jsfast run.sh: restored
+jsfast heavy #39234-3: s=221 pages=6 ok=6 busy=0 MemAvailable: 308732 kB SwapTotal: 614396 kB SwapFree: 24640 kB rss_browser_kb=235596 rss_ext_kb=57300 rss_total_kb=788880
