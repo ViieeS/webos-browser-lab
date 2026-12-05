@@ -1,6 +1,6 @@
 # Roadmap
 
-Open work in priority order. The status of each item is current as of 2026-11-27.
+Open work in priority order. The status of each item is current as of 2026-12-05.
 
 ## 1. Chromium TV: our WebOS-Chromium 151 build
 
@@ -17,7 +17,7 @@ normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 
   autoconsent retry backoff and rule chunks (fewer long frames and lost wheel notches). Not taken: omnibox prerender
   pref, gwp_asan/SwiftShader trim, the 2026-12-04 PGO mix (Speedometer −1.6 %). Open: a second run of B4's memory
   features (+30 MB in one run).
-- **Our patches on 1.1.6:** 0102–0104 and 0107. 0109 is their 0062 since 1.1.0, 0110 their 0066 since 1.1.1, and our fonts.conf is theirs since 1.1.5. The others went upstream: see the upstream table in
+- **Our patches on 1.1.6:** 0102–0104, 0107, 0112 and 0113. 0109 is their 0062 since 1.1.0, 0110 their 0066 since 1.1.1, and our fonts.conf is theirs since 1.1.5. The others went upstream: see the upstream table in
   [FINDINGS.md](FINDINGS.md#8-upstream-candidates).
 - **Rebase recipe.** Replace `cr151/upstream/source` with `git archive <sha> source` of WebOS-Chromium, record the
   commit in `cr151/upstream/COMMIT`, then run the `incontainer.sh` steps `patch`, `gen`, `build chrome` and `package`.
