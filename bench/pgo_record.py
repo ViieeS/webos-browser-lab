@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -84,7 +85,11 @@ def media():
     step("youtube/tv", lambda: (navigate("https://www.youtube.com/tv"), time.sleep(20),
                                 uilat.press(["w500", D, D, R, R, R, L, U]),
                                 uilat.press([OK, "w60000", BACK, "w3000", D, R, "w2000"])))
-    step("video.html", lambda: (navigate(f"{bench.HTTP}/pages/video.html"), time.sleep(120)))
+    # video.html plays nothing without ?file= (video_run.CLIPS has the clips and their MSE types)
+    for query in ("file=h264aac-1080p30.mp4&mode=src", "file=av1-1080p30.mp4&mode=src",
+                  "file=h264-1080p30-frag.mp4&mode=mse&mime=" + urllib.parse.quote('video/mp4; codecs="avc1.640028"'),
+                  "file=vp9-1080p60.webm&mode=mse&mime=" + urllib.parse.quote('video/webm; codecs="vp9"')):
+        step(f"video.html?{query[:30]}", lambda: (navigate(f"{bench.HTTP}/pages/video.html?{query}"), time.sleep(30)))
 
 
 def main():

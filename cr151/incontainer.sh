@@ -9,6 +9,9 @@
 set -euo pipefail
 rm -rf /opt/cn && cp -r /cr151/upstream/source /opt/cn
 cp /cr151/patches/*.patch /opt/cn/patches/
+# The instrumented PGO build adds its own patches: 0114 writes the profile before upstream's _exit(). patch.sh resets
+# their files on the next run without them, so the shared tree goes back for the other builds.
+case "${CR151_ARGS_EXTRA:-}" in pgo-gen/*) cp /cr151/pgo-gen/*.patch /opt/cn/patches/ ;; esac
 cat /cr151/args.delta.gn /cr151/args.host.gn >> /opt/cn/args.gn
 # A variant build next to out/tv: CR151_OUT names its build directory under src/out, CR151_ARGS_EXTRA an args file
 # (path inside /cr151) appended last, e.g. pgo-gen/args.gn for the instrumented PGO build.
