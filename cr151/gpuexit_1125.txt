@@ -1,0 +1,4 @@
+GPUEXIT way=back gpu_compositing=enabled dwell=12 -> 0 |  607.684 gpu: on (media.opts gpu=on)
+GPUEXIT way=menu gpu_compositing=enabled dwell=12 -> 0 |  651.743 gpu: on (media.opts gpu=on)
+GPUEXIT way=back gpu_compositing=enabled dwell=17 -> 0 |  697.104 gpu: on (media.opts gpu=on)
+GPUEXIT way=menu gpu_compositing=enabled dwell=17 -> 0 |  746.427 gpu: on (media.opts gpu=on)

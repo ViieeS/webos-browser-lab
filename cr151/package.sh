@@ -10,7 +10,7 @@ need_sysroot   # check-abi compares against the sysroot's TV-SONAMES and glibc
 # already set that from their config.env (org.nativechromium.browser).
 APP_ID=${CR151_APP_ID:-com.viiees.chromiumtv}
 APP_TITLE=${CR151_APP_TITLE:-"Chromium"}
-VERSION=1.1.6
+VERSION=1.1.25
 D=/work/dist; B=$D/browser; rm -rf "$D"; mkdir -p "$B"
 cd "$OUT"
 for f in chrome chrome_crashpad_handler *.pak icudtl.dat snapshot_blob.bin v8_context_snapshot.bin locales \
@@ -36,9 +36,6 @@ if [ ! -x "$Z" ]; then
 	mkdir -p /work/zig
 	curl -fsSL https://ziglang.org/download/0.13.0/zig-linux-aarch64-0.13.0.tar.xz | tar -xJ -C /work/zig --strip-components=1
 fi
-# Our launcher change, sent upstream: only a crash signal counts against the GPU, and two in a row turn it off.
-patch -d "$CN" -p2 --forward -s < /cr151/launcher/gpu-state-crash-only.patch || die "launcher patch did not apply"
-grep -q 'second crash' "$CN/package/launcher/cnrun.c" || die "launcher: gpu.state patch missing"
 (cd "$CN/package/launcher" && ZIG=$Z OUT=$D/cnrun sh build.sh) 2>&1 | tail -2
 
 
@@ -186,7 +183,7 @@ edit(ui, '  {\n    id: "uaMode",', (
     '  {\n    id: "uaMode",'))
 edit(run, "\tJS_LITE=\n", (
     "\t# Dark theme (TV Tools' \"Dark theme\", default On), read the same way as Lite mode. Added by package.sh.\n"
-    "\t# Readable in .ldb tables only with patch 0112 (no compression). A .log keeps writes in order, so its newest\n"
+    "\t# Readable in .ldb tables only with upstream patch 0071 (no compression). A .log keeps writes in order, so its newest\n"
     "\t# value is the last match. A table sorts the versions of one key newest first.\n"
     "\tDARK_SET=on\n"
     "\tfor f in $(cd \"$LX\" 2>/dev/null && ls -t -- *.log *.ldb 2>/dev/null); do\n"

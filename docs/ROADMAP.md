@@ -1,6 +1,6 @@
 # Roadmap
 
-Open work in priority order. The status of each item is current as of 2026-12-05.
+Open work in priority order. The status of each item is current as of 2026-12-06.
 
 ## 1. Chromium TV: our WebOS-Chromium 151 build
 
@@ -15,9 +15,9 @@ normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 
   [audit/2026-12-04-ab-results.md](audit/2026-12-04-ab-results.md)). Installed 2026-12-05 with the owner's yes, on the
   same binary: B1, `--js-flags` without `--optimize-for-size` (Speedometer +2.9 %, Wikipedia load −8 %), and B3,
   autoconsent retry backoff and rule chunks (fewer long frames and lost wheel notches). Not taken: omnibox prerender
-  pref, gwp_asan/SwiftShader trim, the 2026-12-04 PGO mix (Speedometer −1.6 %). Open: a second run of B4's memory
-  features (+30 MB in one run).
-- **Our patches on 1.1.6:** 0102–0104, 0107, 0112 and 0113. 0109 is their 0062 since 1.1.0, 0110 their 0066 since 1.1.1, and our fonts.conf is theirs since 1.1.5. The others went upstream: see the upstream table in
+  pref, gwp_asan/SwiftShader trim, the 2026-12-04 PGO mix (Speedometer −1.6 %), B4's memory features (+30 MB in
+  one run, −7 MB in the second).
+- **Our patches on 1.1.25:** 0102–0104, 0107 and 0113 (0112 is their 0071 since 1.1.25, and the launcher's GPU crash guard is their #40). On 1.1.6, installed until 2026-12-06: 0102–0104, 0107, 0112 and 0113. 0109 is their 0062 since 1.1.0, 0110 their 0066 since 1.1.1, and our fonts.conf is theirs since 1.1.5. The others went upstream: see the upstream table in
   [FINDINGS.md](FINDINGS.md#8-upstream-candidates).
 - **Rebase recipe.** Replace `cr151/upstream/source` with `git archive <sha> source` of WebOS-Chromium, record the
   commit in `cr151/upstream/COMMIT`, then run the `incontainer.sh` steps `patch`, `gen`, `build chrome` and `package`.
@@ -40,12 +40,23 @@ normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 
   (`bench/results/consent/shipped_116.txt`), omnibox key to screen 82–84 ms, paint to present 25–26 ms
   (`cr151/uilat_omnibox_116.txt`, not interleaved with 1.1.1, so not proof of a speed-up). IPK sha256 `ad9785be…`, copy in
   `browser/build/ipk-1.1.6/`.
+- **Rebase onto 1.1.25** (tag `f8bdd1b`): done, installed as `chromiumtv` on 2026-12-06 with the owner's yes (the same
+  `out/tvmix` binary as the test app `com.viiees.cr151p`, chrome md5 `91c9941d…`). GPU on, Back and menu > Exit end
+  with status 0 (`cr151/gpuexit_1125.txt`), autoconsent rejects on IKEA, Cookiebot, BBC and YouTube
+  (`bench/results/consent/shipped_1125.txt`; IKEA moved from OneTrust to Ketch, its own cookie still holds category 1
+  only). IPK sha256 `3baba418…`, copy in `browser/build/ipk-1.1.25/`. Against the installed 1.1.6 (both with B1/B3), A B B A on 2026-12-06: Speedometer 0.954 against
+  0.961, Wikipedia load and heavy-page memory within noise (+23 MB available, +21 MB RSS,
+  `bench/results/audit-ab/rebase_1125_ab.txt`). Omnibox key to screen 80–88 ms against 91–92 ms, faster in all three
+  interleaved rounds (`cr151/uilat_omnibox_1125.txt`). Patch 0070's purge latch is a code-reading finding only: the C1
+  cannot reach its band, and a raised-threshold control showed the same long windows without the purge
+  (upstream issue WebOS-Chromium #48, [text and notes](audit/2026-12-05-upstream-issue-0070-draft.md)). `cr151p` held the same binary and was removed
+  the same day with the owner's yes. Packaging trap: `package.sh` without `CR151_OUT=tvmix` packs `out/tv`, the 2026-11-28 build.
 - **GPU crash guard.** Done 2026-11-25: only crash signals count, two in a row turn the GPU off with a toast, TV
   Tools "GPU" (Auto, On, Off) turns it back on (FINDINGS, "GPU turned off by a start that never touched it"). The
   launcher part is upstream PR WebOS-Chromium #40 (merged 2026-11-27, after 1.1.6; drop our copy on the next rebase); `gpu.forced` and the append-mode media.log stay ours.
 - **Deferred:** a second build with their exact args for a byte-level trust check. The owner's call (2026-11-27):
-  after upstream has merged all our open PRs (all merged, #41 last), on the release that contains them (v1.1.7 does
-  not contain #41).
+  after upstream has merged all our open PRs (all merged, #41 last), on the release that contains them. v1.1.25
+  contains #41, so this is unblocked.
 - **PGO.** No arm32 Linux profile exists (FINDINGS, "PGO for the arm32 build"). ChromeOS's ARM AFDO profile measured
   within noise on 2026-11-27 (Speedometer +1.1 %, Wikipedia load −3.7 %, omnibox the same, `cr151/afdo_ab.txt`) and
   was installed with the owner's yes. Google's Android arm32 PGO profile pinned on our tag won on 2026-11-28 against
