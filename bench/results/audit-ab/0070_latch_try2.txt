@@ -1,0 +1,33 @@
+# 0070 latch test, try 2, 2026-12-05, cr151p 1.1.25 (chrome md5 91c9941d), balloon dense 0.25. The purge at ~200 MB
+# opened a MODERATE window of 2.0 s (ModerateToNone 1999 ms), as expected above 70 MB. zram still filled, and memchute
+# closed the app at about 100 MB MemAvailable (usable 45 MB) before the 50-70 MB band.
+10:05:38 control avail=841 swapfree=349 usable=1061 playing=0 held=64 grow 64
+10:05:38 control histograms: none recorded
+10:05:43 control avail=775 swapfree=349 usable=982 playing=0 held=128 grow 64
+10:05:48 control avail=717 swapfree=344 usable=914 playing=0 held=192 grow 64
+10:05:53 control avail=653 swapfree=344 usable=850 playing=0 held=256 grow 64
+10:05:58 control avail=600 swapfree=344 usable=797 playing=0 held=320 grow 64
+10:06:03 control avail=553 swapfree=344 usable=750 playing=0 held=384 grow 64
+10:06:09 control avail=486 swapfree=344 usable=683 playing=0 held=448 grow 64
+10:06:14 control avail=440 swapfree=322 usable=614 playing=0 held=512 grow 64
+10:06:19 control avail=407 swapfree=281 usable=547 playing=0 held=576 grow 64
+10:06:24 control avail=366 swapfree=251 usable=485 playing=0 held=640 grow 64
+10:06:29 control avail=327 swapfree=223 usable=420 playing=0 held=704 grow 64
+10:06:34 control avail=278 swapfree=202 usable=358 playing=0 held=768 grow 64
+10:06:40 control avail=240 swapfree=169 usable=301 playing=0 held=832 grow 64
+10:06:45 control avail=216 swapfree=125 usable=254 playing=0 held=895 grow 63
+10:06:45 control histograms: Memory.PressureLevel2 n=76 sum=1 [0-1:75 1-2:1]; Memory.PressureWindowDuration.ModerateToNone n=1 sum=1999 [1948-2226:1]
+10:06:50 control avail=189 swapfree=76 usable=194 playing=0 held=944 grow 49
+10:06:55 control avail=168 swapfree=63 usable=164 playing=0 held=983 grow 39
+10:06:59 control avail=146 swapfree=41 usable=123 playing=0 held=1011 grow 28
+10:07:04 control avail=158 swapfree=34 usable=142 playing=0 held=1045 grow 34
+10:07:09 control avail=242 swapfree=58 usable=233 playing=0 held=1109 grow 64
+10:07:14 control avail=195 swapfree=36 usable=173 playing=0 held=1161 grow 52
+10:07:19 control avail=162 swapfree=12 usable=124 playing=0 held=1197 grow 36
+10:07:23 control avail=163 swapfree=20 usable=130 playing=0 held=1233 grow 36
+10:07:28 control avail=135 swapfree=11 usable=84 playing=0 held=1255 grow 22
+10:07:33 control avail=122 swapfree=0 usable=65 playing=0 held=1271 grow 16
+10:07:37 control avail=106 swapfree=0 usable=46 playing=0 held=1279 grow 8
+10:07:42 control avail=100 swapfree=0 usable=45 playing=0 held=1287 grow 8
+10:08:18 closed
+handshake failed: b'HTTP/1.1 500 Internal Server Error\r\nContent-Length:51\r\nContent-Type:text/html\r\n\r\n'

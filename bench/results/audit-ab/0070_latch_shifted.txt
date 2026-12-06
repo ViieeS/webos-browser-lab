@@ -1,0 +1,260 @@
+# 0070 latch test, shifted threshold, 2026-12-05, cr151p 1.1.25 (chrome md5 91c9941d), balloon dense 0.25.
+# Installed run.sh edited on the TV for this run: CN_MEM_MODERATE_MB default 50 -> 150, so the latch band is 150-170 MB.
+# Purges (2 s ModerateToNone windows) at 10:11, 10:14, 10:17 (~168-171 MB), 10:20 (~166 MB): none latched: each window
+# closed at the next 2 s check, so by the code MemAvailable was over 170 MB there (sampled: 180 MB at 10:20:03). The 34 s, 58 s and 2 min windows opened under 150 MB (0064 itself).
+10:09:43 control avail=867 swapfree=342 usable=1079 playing=0 held=64 grow 64
+10:09:43 control histograms: none recorded
+10:09:49 control avail=797 swapfree=342 usable=1004 playing=0 held=128 grow 64
+10:09:54 control avail=732 swapfree=342 usable=939 playing=0 held=192 grow 64
+10:09:58 control avail=667 swapfree=342 usable=874 playing=0 held=256 grow 64
+10:10:03 control avail=627 swapfree=342 usable=833 playing=0 held=320 grow 64
+10:10:08 control avail=580 swapfree=342 usable=786 playing=0 held=384 grow 64
+10:10:13 control avail=512 swapfree=342 usable=719 playing=0 held=448 grow 64
+10:10:18 control avail=459 swapfree=339 usable=651 playing=0 held=512 grow 64
+10:10:23 control avail=420 swapfree=306 usable=579 playing=0 held=576 grow 64
+10:10:28 control avail=379 swapfree=276 usable=516 playing=0 held=640 grow 64
+10:10:33 control avail=335 swapfree=246 usable=451 playing=0 held=704 grow 64
+10:10:38 control avail=301 swapfree=213 usable=394 playing=0 held=760 grow 56
+10:10:43 control avail=268 swapfree=186 usable=343 playing=0 held=799 grow 39
+10:10:48 control avail=247 swapfree=163 usable=307 playing=0 held=828 grow 29
+10:10:53 control avail=229 swapfree=149 usable=279 playing=0 held=848 grow 20
+10:10:57 control avail=215 swapfree=141 usable=261 playing=0 held=861 grow 13
+10:11:02 control avail=215 swapfree=138 usable=275 playing=0 held=874 grow 13
+10:11:02 control histograms: Memory.PressureLevel2 n=88 sum=2 [0-1:86 1-2:2]; Memory.PressureWindowDuration.ModerateToNone n=1 sum=2001 [1948-2226:1]
+10:11:06 control avail=201 swapfree=128 usable=245 playing=0 held=882 grow 8
+10:11:11 control avail=196 swapfree=122 usable=237 playing=0 held=882
+10:11:15 control avail=206 swapfree=123 usable=256 playing=0 held=890 grow 8
+10:11:20 control avail=195 swapfree=117 usable=232 playing=0 held=890
+10:11:24 control avail=203 swapfree=117 usable=249 playing=0 held=898 grow 8
+10:11:28 control avail=190 swapfree=111 usable=223 playing=0 held=898
+10:11:33 control avail=198 swapfree=111 usable=239 playing=0 held=906 grow 8
+10:11:37 control avail=186 swapfree=100 usable=201 playing=0 held=906
+10:11:41 control avail=196 swapfree=100 usable=220 playing=0 held=906
+10:11:46 control avail=196 swapfree=100 usable=220 playing=0 held=906
+10:11:50 control avail=196 swapfree=100 usable=220 playing=0 held=906
+10:11:54 control avail=196 swapfree=101 usable=220 playing=0 held=906
+10:11:59 control avail=199 swapfree=101 usable=223 playing=0 held=914 grow 8
+10:12:03 control avail=184 swapfree=97 usable=211 playing=0 held=914
+10:12:07 control avail=192 swapfree=98 usable=228 playing=0 held=914
+10:12:12 control avail=192 swapfree=98 usable=229 playing=0 held=914
+10:12:16 control avail=194 swapfree=98 usable=230 playing=0 held=914
+10:12:20 control avail=193 swapfree=98 usable=229 playing=0 held=914
+10:12:25 control avail=193 swapfree=98 usable=229 playing=0 held=914
+10:12:29 control avail=193 swapfree=95 usable=217 playing=0 held=914
+10:12:33 control avail=191 swapfree=79 usable=184 playing=0 held=914
+10:12:38 control avail=191 swapfree=79 usable=184 playing=0 held=914
+10:12:42 control avail=191 swapfree=79 usable=184 playing=0 held=914
+10:12:46 control avail=192 swapfree=79 usable=185 playing=0 held=914
+10:12:51 control avail=191 swapfree=79 usable=184 playing=0 held=914
+10:12:55 control avail=191 swapfree=79 usable=184 playing=0 held=914
+10:12:59 control avail=188 swapfree=79 usable=181 playing=0 held=914
+10:13:04 control avail=206 swapfree=75 usable=213 playing=0 held=922 grow 8
+10:13:08 control avail=191 swapfree=75 usable=199 playing=0 held=922
+10:13:12 control avail=199 swapfree=75 usable=215 playing=0 held=930 grow 8
+10:13:17 control avail=187 swapfree=69 usable=187 playing=0 held=930
+10:13:21 control avail=190 swapfree=70 usable=191 playing=0 held=930
+10:13:26 control avail=190 swapfree=70 usable=191 playing=0 held=930
+10:13:30 control avail=191 swapfree=70 usable=191 playing=0 held=930
+10:13:34 control avail=190 swapfree=70 usable=191 playing=0 held=930
+10:13:39 control avail=191 swapfree=70 usable=192 playing=0 held=930
+10:13:43 control avail=191 swapfree=70 usable=191 playing=0 held=930
+10:13:47 control avail=191 swapfree=70 usable=191 playing=0 held=930
+10:13:52 control avail=190 swapfree=70 usable=190 playing=0 held=930
+10:13:56 control avail=190 swapfree=70 usable=191 playing=0 held=930
+10:14:00 control avail=185 swapfree=70 usable=192 playing=0 held=930
+10:14:00 control histograms: Memory.PressureLevel2 n=268 sum=4 [0-1:264 1-2:4]; Memory.PressureWindowDuration.ModerateToNone n=2 sum=4002 [1948-2226:2]
+10:14:04 control avail=190 swapfree=70 usable=200 playing=0 held=930
+10:14:09 control avail=191 swapfree=70 usable=200 playing=0 held=930
+10:14:13 control avail=190 swapfree=70 usable=200 playing=0 held=930
+10:14:17 control avail=190 swapfree=70 usable=200 playing=0 held=930
+10:14:22 control avail=187 swapfree=70 usable=197 playing=0 held=930
+10:14:26 control avail=187 swapfree=70 usable=197 playing=0 held=930
+10:14:30 control avail=187 swapfree=70 usable=196 playing=0 held=930
+10:14:35 control avail=186 swapfree=70 usable=196 playing=0 held=930
+10:14:39 control avail=185 swapfree=70 usable=195 playing=0 held=930
+10:14:43 control avail=189 swapfree=70 usable=199 playing=0 held=930
+10:14:48 control avail=189 swapfree=70 usable=199 playing=0 held=930
+10:14:52 control avail=189 swapfree=70 usable=199 playing=0 held=930
+10:14:56 control avail=191 swapfree=70 usable=201 playing=0 held=930
+10:15:01 control avail=172 swapfree=70 usable=165 playing=0 held=906 shrink 17
+10:15:05 control avail=184 swapfree=70 usable=182 playing=0 held=906
+10:15:10 control avail=184 swapfree=70 usable=182 playing=0 held=906
+10:15:14 control avail=185 swapfree=70 usable=184 playing=0 held=906
+10:15:18 control avail=184 swapfree=70 usable=183 playing=0 held=906
+10:15:23 control avail=183 swapfree=71 usable=183 playing=0 held=906
+10:15:27 control avail=183 swapfree=71 usable=183 playing=0 held=906
+10:15:31 control avail=182 swapfree=71 usable=182 playing=0 held=906
+10:15:35 control avail=187 swapfree=71 usable=193 playing=0 held=906
+10:15:40 control avail=188 swapfree=71 usable=193 playing=0 held=906
+10:15:44 control avail=184 swapfree=71 usable=189 playing=0 held=906
+10:15:48 control avail=184 swapfree=71 usable=189 playing=0 held=906
+10:15:53 control avail=184 swapfree=71 usable=189 playing=0 held=906
+10:15:57 control avail=184 swapfree=71 usable=190 playing=0 held=906
+10:16:01 control avail=167 swapfree=69 usable=155 playing=0 held=882 shrink 22
+10:16:06 control avail=183 swapfree=69 usable=186 playing=0 held=882
+10:16:10 control avail=185 swapfree=69 usable=187 playing=0 held=882
+10:16:15 control avail=184 swapfree=69 usable=187 playing=0 held=882
+10:16:19 control avail=184 swapfree=69 usable=187 playing=0 held=882
+10:16:23 control avail=184 swapfree=69 usable=187 playing=0 held=882
+10:16:27 control end: Memory.PressureLevel2 n=268 sum=4 [0-1:264 1-2:4]; Memory.PressureWindowDuration.ModerateToNone n=2 sum=4002 [1948-2226:2]
+10:16:29 latch avail=184 swapfree=69 usable=187 playing=0 held=895 grow 13
+10:16:33 latch avail=218 swapfree=69 usable=220 playing=0 held=925 grow 30
+10:16:38 latch avail=192 swapfree=64 usable=187 playing=0 held=942 grow 17
+10:16:42 latch avail=179 swapfree=58 usable=171 playing=0 held=952 grow 10
+10:16:47 latch avail=174 swapfree=52 usable=161 playing=0 held=960 grow 8
+10:16:51 latch avail=171 swapfree=46 usable=156 playing=0 held=968 grow 8
+10:16:56 latch avail=168 swapfree=41 usable=147 playing=0 held=976 grow 8
+10:17:00 latch avail=171 swapfree=36 usable=155 playing=0 held=984 grow 8
+10:17:00 latch histograms: Memory.PressureLevel2 n=448 sum=6 [0-1:442 1-2:6]; Memory.PressureWindowDuration.ModerateToNone n=3 sum=6002 [1948-2226:3]
+10:17:05 latch avail=168 swapfree=29 usable=150 playing=0 held=992 grow 8
+10:17:09 latch avail=162 swapfree=22 usable=131 playing=0 held=992
+10:17:13 latch avail=166 swapfree=19 usable=121 playing=0 held=1000 grow 8
+10:17:18 latch avail=158 swapfree=14 usable=121 playing=0 held=1000
+10:17:22 latch avail=161 swapfree=14 usable=128 playing=0 held=1000
+10:17:26 latch avail=162 swapfree=14 usable=128 playing=0 held=1000
+10:17:31 latch avail=165 swapfree=14 usable=132 playing=0 held=1008 grow 8
+10:17:35 latch avail=158 swapfree=9 usable=117 playing=0 held=1008
+10:17:40 latch avail=162 swapfree=9 usable=125 playing=0 held=1008
+10:17:44 latch avail=162 swapfree=9 usable=126 playing=0 held=1008
+10:17:48 latch avail=163 swapfree=9 usable=126 playing=0 held=1008
+10:17:53 latch avail=162 swapfree=9 usable=125 playing=0 held=1008
+10:17:57 latch avail=163 swapfree=9 usable=126 playing=0 held=1008
+10:18:01 latch avail=146 swapfree=9 usable=100 playing=0 held=992 shrink 12
+10:18:06 latch avail=158 swapfree=9 usable=127 playing=0 held=992
+10:18:10 latch avail=161 swapfree=9 usable=133 playing=0 held=992
+10:18:14 latch avail=161 swapfree=9 usable=132 playing=0 held=992
+10:18:19 latch avail=163 swapfree=9 usable=134 playing=0 held=992
+10:18:23 latch avail=162 swapfree=9 usable=134 playing=0 held=992
+10:18:27 latch avail=161 swapfree=9 usable=132 playing=0 held=992
+10:18:32 latch avail=162 swapfree=5 usable=112 playing=0 held=992
+10:18:36 latch avail=166 swapfree=5 usable=123 playing=0 held=1000 grow 8
+10:18:40 latch avail=166 swapfree=5 usable=123 playing=0 held=1008 grow 8
+10:18:45 latch avail=158 swapfree=5 usable=116 playing=0 held=1008
+10:18:49 latch avail=158 swapfree=5 usable=116 playing=0 held=1008
+10:18:53 latch avail=163 swapfree=5 usable=120 playing=0 held=1008
+10:18:58 latch avail=163 swapfree=5 usable=121 playing=0 held=1008
+10:19:02 latch avail=163 swapfree=5 usable=128 playing=0 held=1008
+10:19:06 latch avail=162 swapfree=5 usable=127 playing=0 held=1008
+10:19:11 latch avail=164 swapfree=5 usable=133 playing=0 held=1008
+10:19:15 latch avail=164 swapfree=5 usable=133 playing=0 held=1008
+10:19:19 latch avail=164 swapfree=5 usable=133 playing=0 held=1008
+10:19:24 latch avail=164 swapfree=5 usable=133 playing=0 held=1008
+10:19:28 latch avail=164 swapfree=5 usable=133 playing=0 held=1008
+10:19:32 latch avail=163 swapfree=5 usable=132 playing=0 held=1008
+10:19:37 latch avail=169 swapfree=5 usable=144 playing=0 held=1016 grow 8
+10:19:41 latch avail=159 swapfree=0 usable=114 playing=0 held=1016
+10:19:46 latch avail=161 swapfree=0 usable=119 playing=0 held=1016
+10:19:50 latch avail=159 swapfree=0 usable=118 playing=0 held=1016
+10:19:54 latch avail=158 swapfree=0 usable=98 playing=0 held=1016
+10:19:59 latch avail=166 swapfree=2 usable=108 playing=0 held=1024 grow 8
+10:19:59 latch histograms: Memory.PressureLevel2 n=626 sum=6 [0-1:620 1-2:6]; Memory.PressureWindowDuration.ModerateToNone n=3 sum=6002 [1948-2226:3]
+10:20:03 latch avail=180 swapfree=0 usable=128 playing=0 held=1035 grow 11
+10:20:03 latch histograms: Memory.PressureLevel2 n=628 sum=8 [0-1:620 1-2:8]; Memory.PressureWindowDuration.ModerateToNone n=4 sum=8002 [1948-2226:4]
+10:20:07 latch avail=166 swapfree=0 usable=118 playing=0 held=1043 grow 8
+10:20:12 latch avail=238 swapfree=43 usable=209 playing=0 held=1083 grow 40
+10:20:17 latch avail=199 swapfree=23 usable=164 playing=0 held=1103 grow 20
+10:20:21 latch avail=191 swapfree=11 usable=151 playing=0 held=1119 grow 16
+10:20:26 latch avail=183 swapfree=2 usable=136 playing=0 held=1131 grow 12
+10:20:30 latch avail=171 swapfree=0 usable=122 playing=0 held=1139 grow 8
+10:20:35 latch avail=162 swapfree=0 usable=103 playing=0 held=1139
+10:20:39 latch avail=165 swapfree=0 usable=108 playing=0 held=1147 grow 8
+10:20:43 latch avail=211 swapfree=24 usable=175 playing=0 held=1173 grow 26
+10:20:48 latch avail=178 swapfree=20 usable=134 playing=0 held=1183 grow 10
+10:20:52 latch avail=187 swapfree=15 usable=148 playing=0 held=1197 grow 14
+10:20:57 latch avail=177 swapfree=10 usable=128 playing=0 held=1206 grow 9
+10:21:01 latch avail=172 swapfree=5 usable=127 playing=0 held=1214 grow 8
+10:21:06 latch avail=169 swapfree=0 usable=113 playing=0 held=1222 grow 8
+10:21:10 latch avail=163 swapfree=0 usable=118 playing=0 held=1222
+10:21:10 latch histograms: Memory.PressureLevel2 n=694 sum=8 [0-1:686 1-2:8]; Memory.PressureWindowDuration.ModerateToNone n=4 sum=8002 [1948-2226:4]
+10:21:15 latch avail=160 swapfree=0 usable=108 playing=0 held=1222
+10:21:19 latch avail=159 swapfree=0 usable=107 playing=0 held=1222
+10:21:23 latch avail=159 swapfree=0 usable=104 playing=0 held=1222
+10:21:28 latch avail=161 swapfree=0 usable=101 playing=0 held=1222
+10:21:32 latch avail=160 swapfree=0 usable=100 playing=0 held=1222
+10:21:36 latch avail=158 swapfree=0 usable=94 playing=0 held=1222
+10:21:41 latch avail=171 swapfree=0 usable=132 playing=0 held=1230 grow 8
+10:21:41 latch histograms: Memory.PressureLevel2 n=728 sum=42 [0-1:686 1-2:42]; Memory.PressureWindowDuration.ModerateToNone n=5 sum=42027 [1948-2226:4 31987-36546:1]
+10:21:45 latch avail=153 swapfree=0 usable=96 playing=0 held=1230
+10:21:49 latch avail=153 swapfree=0 usable=96 playing=0 held=1230
+10:21:54 latch avail=153 swapfree=0 usable=96 playing=0 held=1230
+10:21:58 latch avail=153 swapfree=0 usable=96 playing=0 held=1230
+10:22:02 latch avail=153 swapfree=0 usable=96 playing=0 held=1230
+10:22:07 latch avail=153 swapfree=0 usable=97 playing=0 held=1230
+10:22:11 latch avail=153 swapfree=0 usable=96 playing=0 held=1230
+10:22:15 latch avail=153 swapfree=0 usable=96 playing=0 held=1230
+10:22:20 latch avail=153 swapfree=0 usable=94 playing=0 held=1230
+10:22:24 latch avail=153 swapfree=0 usable=94 playing=0 held=1230
+10:22:28 latch avail=152 swapfree=0 usable=94 playing=0 held=1230
+10:22:33 latch avail=152 swapfree=0 usable=93 playing=0 held=1230
+10:22:37 latch avail=148 swapfree=0 usable=105 playing=0 held=1214 shrink 10
+10:22:37 latch histograms: Memory.PressureLevel2 n=784 sum=42 [0-1:742 1-2:42]; Memory.PressureWindowDuration.ModerateToNone n=5 sum=42027 [1948-2226:4 31987-36546:1]
+10:22:41 latch avail=156 swapfree=0 usable=98 playing=0 held=1214
+10:22:46 latch avail=155 swapfree=0 usable=97 playing=0 held=1214
+10:22:50 latch avail=155 swapfree=0 usable=97 playing=0 held=1214
+10:22:54 latch avail=154 swapfree=0 usable=95 playing=0 held=1214
+10:22:59 latch avail=158 swapfree=0 usable=98 playing=0 held=1214
+10:23:03 latch avail=158 swapfree=0 usable=98 playing=0 held=1214
+10:23:07 latch avail=165 swapfree=0 usable=114 playing=0 held=1222 grow 8
+10:23:12 latch end: Memory.PressureLevel2 n=784 sum=42 [0-1:742 1-2:42]; Memory.PressureWindowDuration.ModerateToNone n=5 sum=42027 [1948-2226:4 31987-36546:1]
+10:23:13 latch-video: playing
+10:23:20 latch-video avail=116 swapfree=0 usable=57 playing=1 held=1183 shrink 32
+10:23:24 latch-video avail=114 swapfree=0 usable=55 playing=1 held=1147 shrink 32
+10:23:28 latch-video avail=117 swapfree=0 usable=59 playing=1 held=1111 shrink 32
+10:23:33 latch-video avail=119 swapfree=0 usable=60 playing=1 held=1075 shrink 32
+10:23:37 latch-video avail=236 swapfree=0 usable=186 playing=1 held=1114 grow 39
+10:23:42 latch-video avail=195 swapfree=0 usable=136 playing=1 held=1132 grow 18
+10:23:42 latch-video histograms: Memory.PressureLevel2 n=846 sum=104 [0-1:742 1-2:104]; Memory.PressureWindowDuration.ModerateToNone n=6 sum=104140 [1948-2226:4 31987-36546:1 54507-62277:1]
+10:23:47 latch-video avail=172 swapfree=0 usable=112 playing=1 held=1140 grow 8
+10:23:51 latch-video avail=193 swapfree=0 usable=135 playing=1 held=1157 grow 17
+10:23:56 latch-video avail=176 swapfree=0 usable=127 playing=1 held=1166 grow 9
+10:24:00 latch-video avail=163 swapfree=0 usable=103 playing=1 held=1166
+10:24:04 latch-video avail=169 swapfree=0 usable=109 playing=1 held=1174 grow 8
+10:24:09 latch-video avail=156 swapfree=0 usable=96 playing=1 held=1174
+10:24:13 latch-video avail=166 swapfree=0 usable=106 playing=1 held=1182 grow 8
+10:24:18 latch-video avail=152 swapfree=0 usable=93 playing=1 held=1182
+10:24:18 latch-video histograms: Memory.PressureLevel2 n=882 sum=104 [0-1:778 1-2:104]; Memory.PressureWindowDuration.ModerateToNone n=6 sum=104140 [1948-2226:4 31987-36546:1 54507-62277:1]
+10:24:22 latch-video avail=156 swapfree=0 usable=97 playing=1 held=1182
+10:24:26 latch-video avail=158 swapfree=0 usable=98 playing=1 held=1182
+10:24:31 latch-video avail=157 swapfree=0 usable=98 playing=1 held=1182
+10:24:35 latch-video avail=157 swapfree=0 usable=106 playing=1 held=1182
+10:24:39 latch-video avail=156 swapfree=0 usable=105 playing=1 held=1182
+10:24:44 latch-video avail=156 swapfree=0 usable=105 playing=1 held=1182
+10:24:48 latch-video avail=159 swapfree=0 usable=108 playing=1 held=1182
+10:24:52 latch-video avail=162 swapfree=0 usable=111 playing=1 held=1182
+10:24:57 latch-video avail=159 swapfree=0 usable=116 playing=1 held=1182
+10:25:01 latch-video avail=159 swapfree=0 usable=116 playing=1 held=1182
+10:25:05 latch-video avail=159 swapfree=0 usable=116 playing=1 held=1182
+10:25:10 latch-video avail=159 swapfree=0 usable=116 playing=1 held=1182
+10:25:14 latch-video avail=158 swapfree=0 usable=115 playing=1 held=1182
+10:25:18 latch-video avail=155 swapfree=0 usable=98 playing=1 held=1182
+10:25:23 latch-video avail=153 swapfree=0 usable=93 playing=1 held=1182
+10:25:27 latch-video avail=153 swapfree=0 usable=94 playing=1 held=1182
+10:25:32 latch-video avail=155 swapfree=0 usable=95 playing=1 held=1182
+10:25:36 latch-video avail=154 swapfree=0 usable=94 playing=1 held=1182
+10:25:40 latch-video avail=153 swapfree=0 usable=94 playing=1 held=1182
+10:25:45 latch-video avail=138 swapfree=0 usable=80 playing=1 held=1157 shrink 20
+10:25:49 latch-video avail=149 swapfree=0 usable=90 playing=1 held=1148 shrink 9
+10:25:53 latch-video avail=157 swapfree=0 usable=113 playing=1 held=1148
+10:25:58 latch-video avail=156 swapfree=0 usable=112 playing=1 held=1148
+10:26:02 latch-video avail=156 swapfree=0 usable=112 playing=1 held=1148
+10:26:06 latch-video avail=155 swapfree=0 usable=111 playing=1 held=1148
+10:26:11 latch-video avail=155 swapfree=0 usable=110 playing=1 held=1148
+10:26:15 latch-video avail=170 swapfree=0 usable=116 playing=1 held=1156 grow 8
+10:26:19 latch-video avail=157 swapfree=0 usable=104 playing=1 held=1156
+10:26:19 latch-video histograms: Memory.PressureLevel2 n=1004 sum=226 [0-1:778 1-2:226]; Memory.PressureWindowDuration.ModerateToNone n=7 sum=226185 [1948-2226:4 31987-36546:1 54507-62277:1 121251-138534:1]
+10:26:24 latch-video avail=159 swapfree=0 usable=106 playing=1 held=1156
+10:26:28 latch-video avail=159 swapfree=0 usable=106 playing=1 held=1156
+10:26:32 latch-video avail=160 swapfree=0 usable=107 playing=1 held=1156
+10:26:37 latch-video avail=159 swapfree=0 usable=106 playing=1 held=1156
+10:26:41 latch-video avail=161 swapfree=0 usable=108 playing=1 held=1156
+10:26:45 latch-video avail=156 swapfree=0 usable=99 playing=1 held=1156
+10:26:50 latch-video avail=173 swapfree=0 usable=116 playing=1 held=1164 grow 8
+10:26:54 latch-video avail=151 swapfree=0 usable=93 playing=1 held=1156 shrink 8
+10:26:58 latch-video avail=173 swapfree=0 usable=131 playing=1 held=1164 grow 8
+10:26:58 latch-video histograms: Memory.PressureLevel2 n=1044 sum=228 [0-1:816 1-2:228]; Memory.PressureWindowDuration.ModerateToNone n=8 sum=228186 [1948-2226:5 31987-36546:1 54507-62277:1 121251-138534:1]
+10:27:03 latch-video avail=157 swapfree=0 usable=105 playing=1 held=1164
+10:27:07 latch-video avail=167 swapfree=0 usable=121 playing=1 held=1172 grow 8
+10:27:12 latch-video avail=156 swapfree=0 usable=107 playing=1 held=1172
+10:27:16 latch-video end: Memory.PressureLevel2 n=1044 sum=228 [0-1:816 1-2:228]; Memory.PressureWindowDuration.ModerateToNone n=8 sum=228186 [1948-2226:5 31987-36546:1 54507-62277:1 121251-138534:1]
+10:27:27 released: Memory.PressureLevel2 n=1066 sum=230 [0-1:836 1-2:230]; Memory.PressureWindowDuration.ModerateToNone n=9 sum=230186 [1948-2226:6 31987-36546:1 54507-62277:1 121251-138534:1]
+10:27:59 closed

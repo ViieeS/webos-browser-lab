@@ -1,0 +1,23 @@
+# 0070 latch test, try 1, 2026-12-05, cr151p 1.1.25 (chrome md5 91c9941d). Balloon fully random (incompressible):
+# zram filled (SwapFree 0 from 09:58:50), memchute closed the app at 09:59:42 at about 97 MB MemAvailable
+# (SAM NL_APP_LAUNCH_BEGIN mode=autoReload), before the 50-70 MB band. The CDP call after it failed with HTTP 500.
+09:57:50 control avail=785 playing=0 held=64 grow 64
+09:57:57 control avail=744 playing=0 held=128 grow 64
+09:58:03 control avail=713 playing=0 held=192 grow 64
+09:58:10 control avail=682 playing=0 held=256 grow 64
+09:58:16 control avail=644 playing=0 held=320 grow 64
+09:58:22 control avail=598 playing=0 held=384 grow 64
+09:58:28 control avail=547 playing=0 held=448 grow 64
+09:58:35 control avail=479 playing=0 held=512 grow 64
+09:58:41 control avail=410 playing=0 held=576 grow 64
+09:58:47 control avail=344 playing=0 held=640 grow 64
+09:58:54 control avail=272 playing=0 held=704 grow 64
+09:59:01 control avail=191 playing=0 held=768 grow 64
+09:59:08 control avail=181 playing=0 held=832 grow 64
+09:59:16 control avail=190 playing=0 held=896 grow 64
+09:59:22 control avail=250 playing=0 held=960 grow 64
+09:59:28 control avail=187 playing=0 held=1024 grow 64
+09:59:35 control avail=146 playing=0 held=1080 grow 56
+09:59:41 control avail=98 playing=0 held=1080
+10:00:17 closed
+handshake failed: b'HTTP/1.1 500 Internal Server Error\r\nContent-Length:51\r\nContent-Type:text/html\r\n\r\n'

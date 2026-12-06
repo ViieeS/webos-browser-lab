@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>balloon</title>
+<!-- Holds memory with random words in it (zero pages cost zram nothing), to put the TV in a chosen MemAvailable
+     band for memory-pressure tests. ?mb=N&step=M grows to N MB at M MB per second on its own. A controller
+     (purge_latch.py) calls grow(mb, dense), shrink(mb) and play(src) over DevTools instead. The title shows the MB held.
+     dense < 1 makes pages zram can pack. -->
+<pre id="o"></pre>
+<video id="v" loop width="320"></video>
+<script>
+const held = [];
+let seed = 12345;
+function total() { return held.reduce((s, a) => s + a.length / 262144, 0); }
+function show() {
+  document.title = "balloon " + total();
+  document.getElementById("o").textContent = "held " + total() + " MB";
+  return total();
+}
+function grow(mb, dense = 1) {   // dense: random share of each 4 KB page, the rest stays zero (zram packs it)
+  const words = Math.max(1, Math.round(dense * 1024));
+  for (; mb > 0; mb -= 8) {
+    const a = new Uint32Array(Math.min(mb, 8) * 262144);
+    for (let p = 0; p < a.length; p += 1024)
+      for (let i = p; i < p + words; i++) a[i] = seed = (seed * 1103515245 + 12345) >>> 0;
+    held.push(a);
+  }
+  return show();
+}
+function shrink(mb) {
+  for (; mb > 0 && held.length; mb -= held.pop().length / 262144);
+  return show();
+}
+function play(src) {
+  const v = document.getElementById("v");
+  v.src = src;
+  return v.play().then(() => "playing", e => "play failed: " + e);
+}
+const q = new URLSearchParams(location.search);
+if (q.has("mb")) {
+  const target = +q.get("mb"), step = +(q.get("step") || target);
+  (function auto() { if (total() < target) { grow(Math.min(step, target - total())); setTimeout(auto, 1000); } })();
+}
+show();
+</script>
