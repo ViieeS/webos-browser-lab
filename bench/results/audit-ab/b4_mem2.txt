@@ -1,0 +1,30 @@
+noft+ctl heavy #59334-0: s=221 pages=6 ok=6 busy=0 MemAvailable: 448116 kB SwapTotal: 614396 kB SwapFree: 296296 kB rss_browser_kb=241944 rss_ext_kb=74476 rss_total_kb=771092
+noft+mem heavy #59334-0: s=221 pages=6 ok=6 busy=0 MemAvailable: 388484 kB SwapTotal: 614396 kB SwapFree: 287356 kB rss_browser_kb=254048 rss_ext_kb=79912 rss_total_kb=840788
+noft+ctl speedometer #59334-0: score=0.960 wall_s=88 rss_browser_kb=237016 rss_ext_kb=125632 rss_total_kb=576424
+noft+ctl speedometer #59334-0 mem: MemAvailable: 649712 kB SwapTotal: 614396 kB SwapFree: 342016 kB
+noft+mem speedometer #59334-0: score=0.970 wall_s=86 rss_browser_kb=243524 rss_ext_kb=125524 rss_total_kb=577424
+noft+mem speedometer #59334-0 mem: MemAvailable: 631332 kB SwapTotal: 614396 kB SwapFree: 342612 kB
+noft+ctl load-wiki #59334-0: load_ms=2965 rss_browser_kb=182668 rss_ext_kb=142956 rss_total_kb=485212
+noft+ctl load-wiki #59334-0 mem: MemAvailable: 709620 kB SwapTotal: 614396 kB SwapFree: 347088 kB
+noft+mem load-wiki #59334-0: load_ms=3088 rss_browser_kb=179084 rss_ext_kb=142460 rss_total_kb=481920
+noft+mem load-wiki #59334-0 mem: MemAvailable: 716832 kB SwapTotal: 614396 kB SwapFree: 347228 kB
+noft+ctl heavy #59334-1: s=221 pages=6 ok=6 busy=0 MemAvailable: 435468 kB SwapTotal: 614396 kB SwapFree: 268608 kB rss_browser_kb=244564 rss_ext_kb=64480 rss_total_kb=719568
+noft+mem heavy #59334-1: s=221 pages=6 ok=6 busy=0 MemAvailable: 444840 kB SwapTotal: 614396 kB SwapFree: 270652 kB rss_browser_kb=251316 rss_ext_kb=78560 rss_total_kb=749504
+noft+ctl speedometer #59334-1: score=0.963 wall_s=87 rss_browser_kb=251384 rss_ext_kb=125632 rss_total_kb=591580
+noft+ctl speedometer #59334-1 mem: MemAvailable: 634684 kB SwapTotal: 614396 kB SwapFree: 326436 kB
+noft+mem speedometer #59334-1: score=0.967 wall_s=89 rss_browser_kb=264300 rss_ext_kb=126012 rss_total_kb=601784
+noft+mem speedometer #59334-1 mem: MemAvailable: 602888 kB SwapTotal: 614396 kB SwapFree: 334860 kB
+noft+ctl load-wiki #59334-1: load_ms=3030 rss_browser_kb=178800 rss_ext_kb=143152 rss_total_kb=493252
+noft+ctl load-wiki #59334-1 mem: MemAvailable: 695612 kB SwapTotal: 614396 kB SwapFree: 335208 kB
+noft+mem load-wiki #59334-1: load_ms=2753 rss_browser_kb=178404 rss_ext_kb=143280 rss_total_kb=475388
+noft+mem load-wiki #59334-1 mem: MemAvailable: 714028 kB SwapTotal: 614396 kB SwapFree: 336140 kB
+noft+ctl heavy #59334-2: s=221 pages=6 ok=6 busy=0 MemAvailable: 409900 kB SwapTotal: 614396 kB SwapFree: 267644 kB rss_browser_kb=245216 rss_ext_kb=69692 rss_total_kb=749176
+noft+mem heavy #59334-2: s=221 pages=6 ok=6 busy=0 MemAvailable: 438156 kB SwapTotal: 614396 kB SwapFree: 256156 kB rss_browser_kb=252284 rss_ext_kb=79496 rss_total_kb=773408
+noft+ctl speedometer #59334-2: score=0.952 wall_s=90 rss_browser_kb=253192 rss_ext_kb=125132 rss_total_kb=584560
+noft+ctl speedometer #59334-2 mem: MemAvailable: 632400 kB SwapTotal: 614396 kB SwapFree: 314112 kB
+noft+mem speedometer #59334-2: score=0.965 wall_s=87 rss_browser_kb=254468 rss_ext_kb=125360 rss_total_kb=596376
+noft+mem speedometer #59334-2 mem: MemAvailable: 629720 kB SwapTotal: 614396 kB SwapFree: 314556 kB
+noft+ctl load-wiki #59334-2: load_ms=2908 rss_browser_kb=180232 rss_ext_kb=143184 rss_total_kb=481712
+noft+ctl load-wiki #59334-2 mem: MemAvailable: 716992 kB SwapTotal: 614396 kB SwapFree: 314720 kB
+noft+mem load-wiki #59334-2: load_ms=2898 rss_browser_kb=184984 rss_ext_kb=143304 rss_total_kb=485136
+noft+mem load-wiki #59334-2 mem: MemAvailable: 722656 kB SwapTotal: 614396 kB SwapFree: 314856 kB

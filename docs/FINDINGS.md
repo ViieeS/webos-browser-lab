@@ -100,6 +100,16 @@ Probed 2026-11-09 with a 32-bit native wayland/EGL probe:
 - Pattern (2026-11-11): kernel "MemNotifier drop_caches: 3", memchute logs `NL_MM_PROCLIST`, the window goes invisible, SAM logs `NL_APP_LAUNCH_BEGIN <appid> caller=com.webos.surfacemanager mode=autoReload`. surface-manager itself does not restart.
 - It looks exactly like a manual relaunch from the remote. Check the logs before blaming a human.
 - Logs: `/tmp/var/log/messages.N.gz` (SAM, LSM, memchute), `legacy-log` (kernel), `bootd.log` ("Respawn) foregroundAppId").
+- Where memchute closes the app (2026-12-05, `bench/results/audit-ab/0070_latch_try1.txt`): the kernel's
+  `/sys/kernel/mm/low_mem_notify/thresholds` are in pages, `0 2978 5956 11913 20847 26803 59563 74453` (12, 23, 47, 81,
+  105, 233, 291 MB), and `usable_pages` counts free zram room on top of MemAvailable (1129 MB usable at 907 MB
+  MemAvailable). Filling zram with incompressible data first, cr151p was closed and autoReloaded at about 97 MB
+  MemAvailable with SwapFree 0. So with swap full the app dies above WebOS-Chromium's own thresholds (0064: moderate
+  50 MB, critical 20 MB). `luna://com.webos.memorymanager/getCurrentMemState` returns `usable` (MB) and the level name.
+- WebOS-Chromium builds print no `LOG(WARNING)` lines to `browser.log`, even with `--log-level=0` (checked on our
+  1.1.25 build: ERROR lines only, the `cn-mem:` strings are in the binary). The pressure level of patches 0064 and
+  0070 is visible over CDP instead: `Browser.getHistograms` with `Memory.PressureLevel2` and
+  `Memory.PressureWindowDuration.*` (`bench/purge_latch.py`).
 - After boot the system browser `com.webos.app.browser` (uid 5628) can sit at about 240% CPU with YouTube preloaded, leaving about 190 MB free. Close it and YouTube before any measurement. That frees about 140 MB.
 
 ### Screensaver
@@ -1326,6 +1336,18 @@ A/B traps found on the way:
   check that a trace has walks before you use it.
 - Around 04:30 the TV went to Suspend in the middle of a run although keepawake was running. Wake-on-LAN brings it
   back. tcprelay, keepawake and lighttpd have to be started again after that.
+
+### Spatial navigation: a page's menu button can trap the arrows (2026-12-06)
+
+Seerr's movie page (`mikoshi.local:5055/movie/<id>`, in the owner's profile) cannot be scrolled with the arrows.
+Down walks the focus through the header and reaches the arrow next to "Play on Plex", a menu button
+(`aria-haspopup="menu"`, `headlessui-menu-button-*`). On that button the page handles Down itself: it opens the menu
+("Watch trailer"), sets `overflow: hidden` on `<html>` and keeps the arrows inside the menu. While the menu is open
+the wheel does nothing either (6 notches, 6 wheel events, 0 scroll events). Back (Escape, their 0017) closes it, but
+the focus stays on the button, and the next Down opens the menu again. With the menu closed the wheel scrolls the page
+(6 notches = 720 px), after a direct load and after a click from the home page alike. The page does this, not a
+browser regression. Generic fixes would be in our spatial navigation, for example skipping a popup button's own Down
+when focus arrived there by spatial navigation. Not attempted.
 
 ### Which sites serve a TV version (2026-11-25)
 
