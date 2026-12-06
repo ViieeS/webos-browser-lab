@@ -1155,6 +1155,20 @@ Raw: `cr151/rebase_speedometer.txt`, `rebase_exit.txt`, `rebase_lasttab.txt`, `r
     so complete mode is on (`fix_ubol.txt`). Not checked: whether requests on the very first page after a start
     wait for the rulesets to load.
 
+### Launcher SIGBUS on an unaligned OPEN message, fixed upstream in 1.1.8 (2026-12-06)
+
+Three core files (about 150 MB each) were left in the `chromiumtv` app folder on 2026-12-05 at 08:32, 09:06 and 09:33,
+during the B4 heavy-page runs on 1.1.6. All three are from the launcher `bin/run`, not from `chrome`. In each, the
+main thread stopped on the same instruction: `ldm r3, {r1, r2, r3}` at file offset 0x97f0 (vaddr 0x197f0), which reads
+codec, width and height of a `struct cn_open`. The signal is SIGBUS with `BUS_ADRALN`, and the address is odd
+(`0xd4a147`). The launcher's `client_read` packs messages back to back in one buffer, and `on_msg` cast
+`(const struct cn_open *)p`. An OPEN that follows an AUDIO message of odd length is therefore unaligned. A single `ldr`
+tolerates that on ARMv7, but `ldm` does not. Upstream fixed it with a `memcpy` into a local struct in `573442a`
+("Launcher: fix SIGBUS on the OPEN after a compressed-audio AUDIOCFG", 1.1.8, 2026-11-29). Our 1.1.25 install has the
+fix. `run.sh`'s `ulimit -c 0` covers only `chrome`, not the launcher that starts `run.sh`, so a launcher crash
+writes its core into the app folder (`core_pattern` is `core`). `host/corenotes.py` reads signal, registers and the
+`NT_FILE` mapping from the first 256 KB of a core, so a whole core never has to leave the TV.
+
 ## 7. Tooling gotchas
 
 ### Moving files
