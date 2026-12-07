@@ -8,11 +8,19 @@
 # steps, in order: sysroot, sysroot-compat, prep, builtins, patch, gen, build [targets], collect
 set -euo pipefail
 rm -rf /opt/cn && cp -r /cr151/upstream/source /opt/cn
-cp /cr151/patches/*.patch /opt/cn/patches/
+# CR151_UPSTREAM=1: their tree and their args as released, for measurements they asked for. Only the build-host patch
+# 0102 and args.host.gn are added, so the browser itself is theirs. Its patch step leaves the shared tree without our
+# patches: run patch without it before the next build of ours, or that build silently lacks them.
+if [ -n "${CR151_UPSTREAM:-}" ]; then
+	cp /cr151/patches/0102-*.patch /opt/cn/patches/
+else
+	cp /cr151/patches/*.patch /opt/cn/patches/
+fi
 # The instrumented PGO build adds its own patches: 0114 writes the profile before upstream's _exit(). patch.sh resets
 # their files on the next run without them, so the shared tree goes back for the other builds.
 case "${CR151_ARGS_EXTRA:-}" in pgo-gen/*) cp /cr151/pgo-gen/*.patch /opt/cn/patches/ ;; esac
-cat /cr151/args.delta.gn /cr151/args.host.gn >> /opt/cn/args.gn
+if [ -n "${CR151_UPSTREAM:-}" ]; then cat /cr151/args.host.gn >> /opt/cn/args.gn
+else cat /cr151/args.delta.gn /cr151/args.host.gn >> /opt/cn/args.gn; fi
 # A variant build next to out/tv: CR151_OUT names its build directory under src/out, CR151_ARGS_EXTRA an args file
 # (path inside /cr151) appended last, e.g. pgo-gen/args.gn for the instrumented PGO build.
 if [ -n "${CR151_ARGS_EXTRA:-}" ]; then cat "/cr151/$CR151_ARGS_EXTRA" >> /opt/cn/args.gn; fi

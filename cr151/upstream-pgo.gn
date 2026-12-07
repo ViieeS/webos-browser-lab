@@ -1,0 +1,5 @@
+# Upstream issue #43: their release args plus Chromium's Android arm32 PGO profile, nothing else.
+# Used with CR151_UPSTREAM=1 CR151_ARGS_EXTRA=upstream-pgo.gn. The profile is the one pinned on this tag
+# (chrome/build/android-arm32.pgo.txt), downloaded into the build volume (docs/SOURCES.md).
+chrome_pgo_phase = 2
+pgo_data_path = "/work/pgo/android32.profdata"

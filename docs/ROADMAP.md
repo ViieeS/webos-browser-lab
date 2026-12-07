@@ -65,6 +65,12 @@ normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 
   Own profile, 2026-11-29: recorded on the TV with the instrumented build (`cr151/pgo-gen`, `bench/pgo_record.py`),
   merged with the Android one (ours x4). Against the Android profile alone, both with 0113: Speedometer 0.970 against
   0.915 (+6 %, no overlap), Wikipedia load not worse (`cr151/pgo_tv_ab.txt`). Installed with the owner's yes. Proposed upstream as issue #43 (2026-11-29).
+  The maintainer asked there (2026-11-30) for their release args (`optimize_for_size = true`,
+  `thin_lto_enable_optimizations = false`) against the same plus `chrome_pgo_phase = 2` with the Android profile:
+  Speedometer, installed size, RSS. They would take the Android profile only, not the TV one. Measured 2026-12-07
+  on their tree and args (`cr151/upstream_pgo_ab.txt`): Speedometer 0.795 against 0.687 (+16 %, no overlap),
+  Wikipedia load -8 %, RSS +7 MB, chrome +10.8 MB stripped (+7 %), installed +10.4 MB. Reply to #43 drafted in
+  [audit/2026-12-07-upstream-issue-43-reply-draft.md](audit/2026-12-07-upstream-issue-43-reply-draft.md), posted 2026-12-07 as https://github.com/sarahahzub/WebOS-Chromium/issues/43#issuecomment-7481260146 with the raw runs inline.
 
 - **TV Tools settings hold one start.** Found 2026-11-27: `run.sh` cannot read "Dark theme", "GPU" and upstream's
   "Lite mode" once Chrome moves them into a snappy-compressed LevelDB table, and falls back to the default (FINDINGS,

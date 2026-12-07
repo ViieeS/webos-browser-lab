@@ -1,0 +1,85 @@
+# Upstream issue #43 A/B, 2026-12-07, WebOS-Chromium 1.1.25 (f8bdd1b), Chromium 151.0.7922.108, LG C1, GPU on.
+# A = their tree and release args as released: optimize_for_size = true, thin_lto_enable_optimizations = false,
+#     chrome_pgo_phase = 0, arm_version 7 (CR151_UPSTREAM=1, out/uprel). Only the build-host patch 0102 added.
+# B = A + chrome_pgo_phase = 2 with Chromium's Android arm32 profile pinned on this tag
+#     (chrome-android32-main-1782755966-..., cr151/upstream-pgo.gn, out/uprelpgo). Nothing else differs.
+# Both packed by cr151/package.sh as com.viiees.cr151p (same run flags, uBO Lite and autoconsent), reinstalled per
+# round in the order A B B A B A. Every round: TRIM_APP=cr151p TRIM_VARIANTS=base bench/trim_run.py 2 speedometer
+# load-wiki (build/up43_round.sh). A reinstall keeps the app's data/ (profile), so A1 ran on a fresh profile and
+# every later round on a warm one; A1 is reported apart.
+#
+# Summary:
+#   Speedometer 3.1  A warm 0.677 0.685 0.692 0.694 (mean 0.687), A1 fresh 0.728 0.746
+#                    B 0.810 0.794 0.777 0.800 0.793 0.798 (mean 0.795)
+#                    B +15.8 % over warm A, +13.0 % over all six A runs, no overlap (A max 0.746, B min 0.777).
+#   load-wiki        A warm 4209-4426 ms (mean 4270), B 3591-4362 ms (mean 3935), -7.8 %, ranges overlap.
+#   RSS total        during Speedometer A warm mean 507 MB, B 514 MB (+7 MB, +1.4 %); after the Wikipedia load
+#                    A warm 486 MB, B 493 MB (+7 MB). Browser + renderers + extension processes, from /proc.
+#   Size             chrome stripped A 154,925,280 B 165,697,760 bytes (+10.8 MB, +7.0 %)
+#                    installed, app folder without data/: A 203,168 KB, B 213,788 KB (+10.4 MB, +5.2 %)
+#                    IPK A 120,560,784 B 128,393,716 bytes (+6.5 %)
+#   chrome md5 A 960cbfa3..., B 9d9f76e3...; IPK sha256 A 6d19a5e1..., B 5f93f3e3... (copies in browser/build/up43/).
+#   Build time on the 12-core arm64 host: A 2 h 20 min, B 3 h 15 min (mostly from an empty ccache for -Os).
+#
+# A1 against A2/A3: the fresh profile's extension processes held 41 MB instead of 88 MB during Speedometer
+# (uBO Lite not yet active), and Speedometer was 7 % higher. Judgment: background extension work, not the build.
+## A 2026-12-07T06:12:06Z 960cbfa3ddc654408db4b0140d96203c  /work/dist/browser/chrome
+203172  /media/developer/apps/usr/palm/applications/com.viiees.cr151p
+base speedometer #24204-0: score=0.728 wall_s=110 rss_browser_kb=231776 rss_ext_kb=41200 rss_total_kb=435204
+base speedometer #24204-0 mem: MemAvailable: 667652 kB SwapTotal: 614396 kB SwapFree: 441124 kB
+base load-wiki #24204-0: load_ms=5271 rss_browser_kb=163304 rss_ext_kb=89012 rss_total_kb=390848
+base load-wiki #24204-0 mem: MemAvailable: 714352 kB SwapTotal: 614396 kB SwapFree: 464224 kB
+base speedometer #24204-1: score=0.746 wall_s=107 rss_browser_kb=213536 rss_ext_kb=41192 rss_total_kb=439812
+base speedometer #24204-1 mem: MemAvailable: 656676 kB SwapTotal: 614396 kB SwapFree: 442780 kB
+base load-wiki #24204-1: load_ms=3505 rss_browser_kb=178952 rss_ext_kb=91268 rss_total_kb=417612
+base load-wiki #24204-1 mem: MemAvailable: 686252 kB SwapTotal: 614396 kB SwapFree: 453360 kB
+## B 2026-12-07T06:30:07Z 9d9f76e3c51efa8664763814e39dc64a  /work/dist/browser/chrome
+292600  /media/developer/apps/usr/palm/applications/com.viiees.cr151p
+base speedometer #26239-0: score=0.810 wall_s=104 rss_browser_kb=239412 rss_ext_kb=90692 rss_total_kb=509020
+base speedometer #26239-0 mem: MemAvailable: 627532 kB SwapTotal: 614396 kB SwapFree: 422480 kB
+base load-wiki #26239-0: load_ms=4362 rss_browser_kb=193492 rss_ext_kb=145868 rss_total_kb=497040
+base load-wiki #26239-0 mem: MemAvailable: 634312 kB SwapTotal: 614396 kB SwapFree: 428592 kB
+base speedometer #26239-1: score=0.794 wall_s=106 rss_browser_kb=231968 rss_ext_kb=90128 rss_total_kb=523092
+base speedometer #26239-1 mem: MemAvailable: 621076 kB SwapTotal: 614396 kB SwapFree: 406368 kB
+base load-wiki #26239-1: load_ms=4033 rss_browser_kb=182424 rss_ext_kb=145200 rss_total_kb=481436
+base load-wiki #26239-1 mem: MemAvailable: 654164 kB SwapTotal: 614396 kB SwapFree: 418832 kB
+## B 2026-12-07T07:03:35Z 9d9f76e3c51efa8664763814e39dc64a  /work/dist/browser/chrome
+295860  /media/developer/apps/usr/palm/applications/com.viiees.cr151p
+base speedometer #27305-0: score=0.777 wall_s=106 rss_browser_kb=230016 rss_ext_kb=90208 rss_total_kb=514852
+base speedometer #27305-0 mem: MemAvailable: 627968 kB SwapTotal: 614396 kB SwapFree: 388936 kB
+base load-wiki #27305-0: load_ms=3626 rss_browser_kb=198672 rss_ext_kb=145492 rss_total_kb=500516
+base load-wiki #27305-0 mem: MemAvailable: 637040 kB SwapTotal: 614396 kB SwapFree: 408700 kB
+base speedometer #27305-1: score=0.800 wall_s=105 rss_browser_kb=241048 rss_ext_kb=89952 rss_total_kb=511780
+base speedometer #27305-1 mem: MemAvailable: 616720 kB SwapTotal: 614396 kB SwapFree: 397752 kB
+base load-wiki #27305-1: load_ms=3591 rss_browser_kb=189440 rss_ext_kb=148188 rss_total_kb=498300
+base load-wiki #27305-1 mem: MemAvailable: 640336 kB SwapTotal: 614396 kB SwapFree: 406864 kB
+## A 2026-12-07T07:21:16Z 960cbfa3ddc654408db4b0140d96203c  /work/dist/browser/chrome
+285512  /media/developer/apps/usr/palm/applications/com.viiees.cr151p
+base speedometer #28363-0: score=0.677 wall_s=120 rss_browser_kb=240396 rss_ext_kb=88708 rss_total_kb=504888
+base speedometer #28363-0 mem: MemAvailable: 619836 kB SwapTotal: 614396 kB SwapFree: 400772 kB
+base load-wiki #28363-0: load_ms=4214 rss_browser_kb=191568 rss_ext_kb=143620 rss_total_kb=490244
+base load-wiki #28363-0 mem: MemAvailable: 645084 kB SwapTotal: 614396 kB SwapFree: 401312 kB
+base speedometer #28363-1: score=0.685 wall_s=121 rss_browser_kb=237268 rss_ext_kb=88208 rss_total_kb=499788
+base speedometer #28363-1 mem: MemAvailable: 616468 kB SwapTotal: 614396 kB SwapFree: 401320 kB
+base load-wiki #28363-1: load_ms=4231 rss_browser_kb=193184 rss_ext_kb=143852 rss_total_kb=491628
+base load-wiki #28363-1 mem: MemAvailable: 642420 kB SwapTotal: 614396 kB SwapFree: 401420 kB
+## B 2026-12-07T07:39:42Z 9d9f76e3c51efa8664763814e39dc64a  /work/dist/browser/chrome
+292960  /media/developer/apps/usr/palm/applications/com.viiees.cr151p
+base speedometer #29463-0: score=0.793 wall_s=105 rss_browser_kb=236632 rss_ext_kb=90168 rss_total_kb=506808
+base speedometer #29463-0 mem: MemAvailable: 615676 kB SwapTotal: 614396 kB SwapFree: 382640 kB
+base load-wiki #29463-0: load_ms=4014 rss_browser_kb=198524 rss_ext_kb=146204 rss_total_kb=504060
+base load-wiki #29463-0 mem: MemAvailable: 632112 kB SwapTotal: 614396 kB SwapFree: 401128 kB
+base speedometer #29463-1: score=0.798 wall_s=106 rss_browser_kb=232148 rss_ext_kb=87956 rss_total_kb=521152
+base speedometer #29463-1 mem: MemAvailable: 611616 kB SwapTotal: 614396 kB SwapFree: 387072 kB
+base load-wiki #29463-1: load_ms=3983 rss_browser_kb=175032 rss_ext_kb=145400 rss_total_kb=479108
+base load-wiki #29463-1 mem: MemAvailable: 653628 kB SwapTotal: 614396 kB SwapFree: 398700 kB
+## A 2026-12-07T08:14:18Z 960cbfa3ddc654408db4b0140d96203c  /work/dist/browser/chrome
+288540  /media/developer/apps/usr/palm/applications/com.viiees.cr151p
+base speedometer #31546-0: score=0.692 wall_s=121 rss_browser_kb=238188 rss_ext_kb=88084 rss_total_kb=512572
+base speedometer #31546-0 mem: MemAvailable: 598260 kB SwapTotal: 614396 kB SwapFree: 395776 kB
+base load-wiki #31546-0: load_ms=4426 rss_browser_kb=178724 rss_ext_kb=143308 rss_total_kb=476868
+base load-wiki #31546-0 mem: MemAvailable: 648252 kB SwapTotal: 614396 kB SwapFree: 395808 kB
+base speedometer #31546-1: score=0.694 wall_s=121 rss_browser_kb=232056 rss_ext_kb=88028 rss_total_kb=512396
+base speedometer #31546-1 mem: MemAvailable: 605964 kB SwapTotal: 614396 kB SwapFree: 395816 kB
+base load-wiki #31546-1: load_ms=4209 rss_browser_kb=188048 rss_ext_kb=143504 rss_total_kb=487152
+base load-wiki #31546-1 mem: MemAvailable: 642016 kB SwapTotal: 614396 kB SwapFree: 395816 kB
