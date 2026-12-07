@@ -1,7 +1,7 @@
 # Reply to WebOS-Chromium issue #43
 
 Answers the maintainer's question of 2026-11-30: release args against release args plus the Android PGO profile.
-Raw runs: `cr151/upstream_pgo_ab.txt`. Posted 2026-12-07 as https://github.com/sarahahzub/WebOS-Chromium/issues/43#issuecomment-7481260146, with the last sentence ending "Raw runs below." and the 60 raw lines in a <details> block.
+Raw runs: `cr151/upstream_pgo_ab.txt`. Posted 2026-12-07 as https://github.com/sarahahzub/WebOS-Chromium/issues/43#issuecomment-7481260146, edited the same day: the last sentence links this file at bc40755, the 60 raw lines follow in a <details> block.
 
 ---
 

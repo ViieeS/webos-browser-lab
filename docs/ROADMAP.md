@@ -70,7 +70,7 @@ normal start, autoconsent still rejects, omnibox key to screen 99–104 ms, and 
   Speedometer, installed size, RSS. They would take the Android profile only, not the TV one. Measured 2026-12-07
   on their tree and args (`cr151/upstream_pgo_ab.txt`): Speedometer 0.795 against 0.687 (+16 %, no overlap),
   Wikipedia load -8 %, RSS +7 MB, chrome +10.8 MB stripped (+7 %), installed +10.4 MB. Reply to #43 drafted in
-  [audit/2026-12-07-upstream-issue-43-reply-draft.md](audit/2026-12-07-upstream-issue-43-reply-draft.md), posted 2026-12-07 as https://github.com/sarahahzub/WebOS-Chromium/issues/43#issuecomment-7481260146 with the raw runs inline.
+  [audit/2026-12-07-upstream-issue-43-reply-draft.md](audit/2026-12-07-upstream-issue-43-reply-draft.md), posted 2026-12-07 as https://github.com/sarahahzub/WebOS-Chromium/issues/43#issuecomment-7481260146 with the raw runs inline. PR [#49](https://github.com/sarahahzub/WebOS-Chromium/pull/49) opened the same day: the profile download in their `setup-source.sh`, the two args, a line in BUILDING.md (branch `android-arm32-pgo` in the fork).
 
 - **TV Tools settings hold one start.** Found 2026-11-27: `run.sh` cannot read "Dark theme", "GPU" and upstream's
   "Lite mode" once Chrome moves them into a snappy-compressed LevelDB table, and falls back to the default (FINDINGS,
